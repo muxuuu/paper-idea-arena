@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="190" viewBox="0 0 800 190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#1f2937" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
+  <title id="title">Paper Idea Arena</title>
+  <desc id="desc">A scholar brings one idea and four papers. A blindfolded owl holds five anonymous cards.</desc>
+  <defs>
+    <g id="scholar">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#533834" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="-14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-21 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M-26 2 l-7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M7 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M26 2 l7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-2.5 2 Q0 -1 2.5 2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="owl-1">
+      <path d="M39 -6 C59 -24 62 -11 78 -22 L73 -9 L83 -5 Q71 4 47 -1 Q68 2 71 20 L61 16 L56 26 Q51 10 37 3Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M50 -6 Q62 -5 68 -10 M50 1 Q58 4 60 9" fill="none" stroke="#ad98b6" stroke-width="2"/>
+      <path d="M-53 55 Q-51 17 -25 15 H25 Q51 17 53 55 Q51 67 30 67 H-30 Q-51 67 -53 55Z" fill="#2f7d57" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-29 27 L0 57 L29 27" fill="none" stroke="#97ce9c" stroke-width="5"/>
+      <circle cx="0" cy="-1" r="44" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-41 -16 Q-49 -29 -44 -48 Q-26 -32 -17 -39 Q0 -46 17 -39 Q28 -33 44 -48 Q48 -27 41 -16" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -35 Q-33 -30 -23 -30 L-34 -23Z M37 -35 Q33 -30 23 -30 L34 -23Z" fill="#dd985a"/>
+      <path d="M0 -17 C-20 -41 -47 -21 -39 6 C-36 23 -15 35 0 37 C15 35 36 23 39 6 C47 -21 20 -41 0 -17Z" fill="#fffbef"/>
+      <ellipse cx="-26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <ellipse cx="26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <path d="M-11 -31 L-7 -27 M0 -34 V-29 M11 -31 L7 -27" fill="none" stroke="#dd985a" stroke-width="3.5"/>
+      <path d="M-8 7 Q0 -1 8 7 Q5 15 0 18 Q-5 15 -8 7Z" fill="#ffc45e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-42 -17 Q-19 -20 0 -13 Q20 -20 42 -17 Q46 -7 42 3 Q23 9 0 4 Q-23 9 -42 3 Q-46 -7 -42 -17Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-38 -12 Q-24 -14 -8 -10 M9 -10 Q22 -14 36 -12" fill="none" stroke="#a899b4" stroke-width="2.3"/>
+      <path d="M-36 0 Q-25 3 -18 1 M36 0 Q28 3 19 1" fill="none" stroke="#342f48" stroke-width="2"/>
+      <path d="M0 -10.5 l4.125 5.5 -4.125 5.5 -4.125 -5.5Z" fill="#ffd68b"/>
+      <path d="M42 -12 Q52 -16 53 -8 Q55 4 44 1Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 22 q4 6 8 0 M3 22 q4 6 8 0 M-4 28 q4 6 8 0" fill="none" stroke="#dd985a" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="798" height="188" rx="18" fill="#fbfaf7" stroke="#dfd9ce" stroke-width="1.5"/>
+  <path d="M23 15 l4.5 6 -4.5 6 -4.5 -6Z" fill="#dfc99f"/>
+  <path d="M23 163 l4.5 6 -4.5 6 -4.5 -6Z" fill="#dfc99f"/>
+  <path d="M777 15 l4.5 6 -4.5 6 -4.5 -6Z" fill="#dfc99f"/>
+  <path d="M777 163 l4.5 6 -4.5 6 -4.5 -6Z" fill="#dfc99f"/>
+  <g transform="translate(53 29) scale(0.85)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(123 52) scale(0.7)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(161 71) scale(1.1)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(635 48) scale(0.9)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(613 85) scale(0.55)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(756 32) scale(0.6)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g transform="translate(776 116) scale(0.8)">
+    <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+  </g>
+  <g id="researcher">
+    <ellipse cx="98" cy="146" rx="77" ry="6" fill="#e8e2d7"/>
+    <use xlink:href="#scholar" transform="translate(81 82) scale(0.94)"/>
+    <g transform="translate(22.720000000000006 78.24) scale(0.6768)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(49.040000000000006 109.25999999999999) scale(0.423)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(17.080000000000005 133.7) scale(0.45119999999999993)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(36.82 108.32) rotate(-13) scale(0.94)">
+      <rect x="-24" y="-32" width="48" height="64" rx="9" fill="#ffe7a3"/>
+      <rect x="-21" y="-29" width="42" height="58" rx="7" fill="#ffcd64" stroke="#1f2937" stroke-width="2"/>
+      <rect x="-17" y="-25" width="34" height="50" rx="4" fill="#ffe6a2" stroke="#fffbef" stroke-width="1.4"/>
+      <path d="M0 14.5 l2.625 3.5 -2.625 3.5 -2.625 -3.5Z" fill="#d98a2b"/>
+    </g>
+    <text x="34.94" y="106.252" font-size="20.68" font-weight="800" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">?</text>
+    <g transform="translate(81 82) scale(0.94)">
+      <path d="M-29 66 Q-51 67 -55 47 L-39 41 Q-36 48 -26 48" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-54 49 Q-64 41 -58 35 Q-53 30 -48 35 Q-48 26 -42 30 Q-37 33 -39 43Z" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-50 53 L-39 49" fill="none" stroke="#ffb69c" stroke-width="3"/>
+    </g>
+    <g transform="translate(107.0 124.1625) rotate(-16.5)">
+      <rect x="-11.5" y="-18.5" width="29" height="43" rx="4" fill="#e8e2d7"/>
+      <rect x="-14.5" y="-21.5" width="29" height="43" rx="4" fill="#3d5a80" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-8 3H7 M-8 8H3" fill="none" stroke="#a8c5dd" stroke-width="1.6"/>
+    </g>
+    <text x="103.97" y="120.1625" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">P1</text>
+    <g transform="translate(127.0 120.4625) rotate(-5.5)">
+      <rect x="-11.5" y="-18.5" width="29" height="43" rx="4" fill="#e8e2d7"/>
+      <rect x="-14.5" y="-21.5" width="29" height="43" rx="4" fill="#3d5a80" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-8 3H7 M-8 8H3" fill="none" stroke="#a8c5dd" stroke-width="1.6"/>
+    </g>
+    <text x="123.32" y="118.4625" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">P2</text>
+    <g transform="translate(147.0 120.4625) rotate(5.5)">
+      <rect x="-11.5" y="-18.5" width="29" height="43" rx="4" fill="#e8e2d7"/>
+      <rect x="-14.5" y="-21.5" width="29" height="43" rx="4" fill="#3d5a80" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-8 3H7 M-8 8H3" fill="none" stroke="#a8c5dd" stroke-width="1.6"/>
+    </g>
+    <text x="144.68" y="118.4625" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">P3</text>
+    <g transform="translate(167.0 124.1625) rotate(16.5)">
+      <rect x="-11.5" y="-18.5" width="29" height="43" rx="4" fill="#e8e2d7"/>
+      <rect x="-14.5" y="-21.5" width="29" height="43" rx="4" fill="#3d5a80" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-8 3H7 M-8 8H3" fill="none" stroke="#a8c5dd" stroke-width="1.6"/>
+    </g>
+    <text x="169.03" y="122.1625" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">P4</text>
+    <path d="M88 142 Q79 135 87 130 Q90 128 95 131 Q91 122 97 123 Q104 124 106 135 Q101 144 88 142Z" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+    <text x="101" y="173" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">1 Idea + 4 Peers</text>
+  </g>
+  <g id="arena-emblem">
+    <g transform="translate(380 34.6) rotate(-28)">
+      <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#fffbef" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(420 34.6) rotate(28)">
+      <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#fffbef" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(390 30.4) rotate(-14)">
+      <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+    </g>
+    <g transform="translate(410 30.4) rotate(14)">
+      <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+    </g>
+    <g transform="translate(400 29.0)">
+      <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#e07a5f" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+    </g>
+    <g transform="translate(400 29) scale(-1 1)">
+      <path d="M31 17 Q54 15 61 -7" fill="none" stroke="#2f7d57" stroke-width="1.7"/>
+      <g transform="translate(41 13) rotate(13)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(49 9) rotate(-7)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(56 2) rotate(-23)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(60 -6) rotate(-35)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <path d="M77 6H137" fill="none" stroke="#d6cfc2" stroke-width="1.4"/>
+      <path d="M151 1 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+      <circle cx="142" cy="6" r="1.5" fill="#e9a84c"/>
+      <circle cx="160" cy="6" r="1.5" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(400 29) scale(1 1)">
+      <path d="M31 17 Q54 15 61 -7" fill="none" stroke="#2f7d57" stroke-width="1.7"/>
+      <g transform="translate(41 13) rotate(13)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(49 9) rotate(-7)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(56 2) rotate(-23)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <g transform="translate(60 -6) rotate(-35)">
+        <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+      </g>
+      <path d="M77 6H137" fill="none" stroke="#d6cfc2" stroke-width="1.4"/>
+      <path d="M151 1 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+      <circle cx="142" cy="6" r="1.5" fill="#e9a84c"/>
+      <circle cx="160" cy="6" r="1.5" fill="#e9a84c"/>
+    </g>
+  </g>
+  <text x="400" y="85" font-size="35" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="1.05">PAPER IDEA ARENA</text>
+  <text x="400" y="109" font-size="16.1" font-weight="500" fill="#4b5563" text-anchor="middle">5-Card Blind Ranking for Research Ideas</text>
+  <rect x="191" y="122" width="143" height="26" rx="13" fill="#edf7f5" stroke="#2a9d8f" stroke-width="1.1"/>
+  <text x="262.5" y="139" font-size="12.3" font-weight="700" fill="#196b61" text-anchor="middle">1+10 Multi-Agent</text>
+  <rect x="343" y="122" width="128" height="26" rx="13" fill="#edf7f1" stroke="#2f7d57" stroke-width="1.1"/>
+  <text x="407.0" y="139" font-size="12.3" font-weight="700" fill="#2f7d57" text-anchor="middle">3 Blind Judges</text>
+  <rect x="480" y="122" width="129" height="26" rx="13" fill="#f5f1f7" stroke="#6d597a" stroke-width="1.1"/>
+  <text x="544.5" y="139" font-size="12.3" font-weight="700" fill="#6d597a" text-anchor="middle">Any Agent Host</text>
+  <text x="400" y="171" font-size="12" font-weight="500" fill="#6b7280" text-anchor="middle">relative rank  ·  two-stage evidence shift  ·  zero context leakage</text>
+  <g id="judge">
+    <ellipse cx="698" cy="146" rx="73" ry="6" fill="#e8e2d7"/>
+    <use xlink:href="#owl-1" transform="translate(698 69)"/>
+    <path d="M652 104 C624 103 617 127 628 140 L656 124Z M744 104 C772 103 779 127 768 140 L740 124Z" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+    <g transform="translate(650.0 130.4) rotate(-22.0)">
+      <rect x="-13.5" y="-18.0" width="33" height="42" rx="4" fill="#e8e2d7"/>
+      <rect x="-16.5" y="-21.0" width="33" height="42" rx="4" fill="#fffbef" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-3 3.8 l3.1500000000000004 4.2 -3.1500000000000004 4.2 -3.1500000000000004 -4.2Z" fill="#e9a84c"/>
+    </g>
+    <text x="646.3" y="128.4" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A</text>
+    <g transform="translate(674.0 124.85) rotate(-11.0)">
+      <rect x="-13.5" y="-18.0" width="33" height="42" rx="4" fill="#e8e2d7"/>
+      <rect x="-16.5" y="-21.0" width="33" height="42" rx="4" fill="#fffbef" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-3 3.8 l3.1500000000000004 4.2 -3.1500000000000004 4.2 -3.1500000000000004 -4.2Z" fill="#e9a84c"/>
+    </g>
+    <text x="671.65" y="122.85" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B</text>
+    <g transform="translate(698.0 123.0)">
+      <rect x="-13.5" y="-18.0" width="33" height="42" rx="4" fill="#e8e2d7"/>
+      <rect x="-16.5" y="-21.0" width="33" height="42" rx="4" fill="#fffbef" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-3 3.8 l3.1500000000000004 4.2 -3.1500000000000004 4.2 -3.1500000000000004 -4.2Z" fill="#e9a84c"/>
+    </g>
+    <text x="697.0" y="121.0" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+    <g transform="translate(722.0 124.85) rotate(11.0)">
+      <rect x="-13.5" y="-18.0" width="33" height="42" rx="4" fill="#e8e2d7"/>
+      <rect x="-16.5" y="-21.0" width="33" height="42" rx="4" fill="#fffbef" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M-3 3.8 l3.1500000000000004 4.2 -3.1500000000000004 4.2 -3.1500000000000004 -4.2Z" fill="#e9a84c"/>
+    </g>
+    <text x="722.35" y="122.85" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D</text>
+    <g transform="translate(746.0 130.4) rotate(22.0)">
+      <rect x="-13.5" y="-18.0" width="33" height="42" rx="4" fill="#e8e2d7"/>
+      <rect x="-16.5" y="-21.0" width="33" height="42" rx="4" fill="#fffbef" stroke="#1f2937" stroke-width="1.65"/>
+      <path d="M0 3.8 l3.1500000000000004 4.2 -3.1500000000000004 4.2 -3.1500000000000004 -4.2Z" fill="#e9a84c"/>
+    </g>
+    <text x="748.7" y="128.4" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E</text>
+    <g transform="translate(698 0) scale(-1 1)">
+      <path d="M73 120 C78 130 71 146 59 146 C52 146 51 138 57 135 Q55 129 62 128 Q63 124 68 125" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M69 132 Q67 140 59 140" fill="none" stroke="#dd985a" stroke-width="2.8"/>
+    </g>
+    <g transform="translate(698 0) scale(1 1)">
+      <path d="M73 120 C78 130 71 146 59 146 C52 146 51 138 57 135 Q55 129 62 128 Q63 124 68 125" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M69 132 Q67 140 59 140" fill="none" stroke="#dd985a" stroke-width="2.8"/>
+    </g>
+    <text x="698" y="173" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">3 Blind Judges</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Idea Arena"
+  short_description: "用四篇已录用的主会论文或已发表的期刊论文，盲评研究想法与证据"
+  default_prompt: "用 $paper-idea-arena 将我的想法与四篇同领域论文做三轮匿名比较。"

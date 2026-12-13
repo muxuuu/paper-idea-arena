@@ -1,0 +1,567 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="868" viewBox="0 0 920 868" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#1f2937" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
+  <title id="title">How it works — 1 coordinator + 10 isolated sub-agents</title>
+  <desc id="desc">Suggested models: Hydrogen / Sol / Sonnet for the scout and makers, Astra / Opus / Neon for the coordinator, editor and judges. The scout finds four papers and the coordinator verifies them. Five makers and a blind editor prepare comparable cards. Three isolated judges vote twice. The local tally shows a tied second place becoming sole second with a smaller spread. The example candidate is source 3. Closed locks mark submitted idea ballots. Open locks mark the evidence round.</desc>
+  <defs>
+    <g id="coordinator">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#533834" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="-14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-21 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M-26 2 l-7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M7 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M26 2 l7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-2.5 2 Q0 -1 2.5 2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="scout">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#2a9d8f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 4 Q-45 -37 -3 -37 Q34 -37 35 2 Q27 -1 26 -17 Q14 -9 3 -11 L9 -17 Q-4 -10 -23 -11 Q-26 0 -34 4Z" fill="#313039" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -15 C-53 -41 -10 -52 16 -40 Q34 -35 34 -21 Q16 -24 -6 -17 Q-23 -11 -37 -15Z" fill="#2a9d8f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 -14 Q-1 -28 34 -23 C54 -20 41 -11 26 -12 Q-1 -16 -28 -9Z" fill="#65c9ae" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 -43 q-4 -7 5 -8" fill="none" stroke="#1f2937" stroke-width="4"/>
+      <path d="M-23 -34 Q-17 -38 -10 -38" fill="none" stroke="#98dfc8" stroke-width="3"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="maker-1">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#d98a2b" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#533834" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="maker-2">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#dfa24c" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#c6835b" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#c6835b" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#c6835b" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 5 C-46 1 -44 -13 -39 -16 C-43 -24 -37 -34 -28 -34 Q-20 -47 -8 -42 Q4 -51 16 -41 Q32 -43 35 -29 Q46 -23 40 -11 Q45 1 33 5 L27 -13 Q18 -9 13 -15 Q2 -8 -7 -15 Q-17 -9 -25 -15Z" fill="#292931" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="maker-3">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#edaa42" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#f9cca6" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#f9cca6" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#f9cca6" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-33 8 Q-49 -33 0 -41 Q40 -39 35 7 L26 -9 L7 -13 L5 -23 L1 -13 L-25 -11Z" fill="#a24f30" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <path d="M-18 5 q4 -7 8 0" fill="none" stroke="#1f2937" stroke-width="3"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <path d="M10 5 q4 -7 8 0" fill="none" stroke="#1f2937" stroke-width="3"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="maker-4">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#d98a2b" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#97583d" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#97583d" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#97583d" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="19" cy="-33" r="16" fill="#302529" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 5 C-46 1 -44 -13 -39 -16 C-43 -24 -37 -34 -28 -34 Q-20 -47 -8 -42 Q4 -51 16 -41 Q32 -43 35 -29 Q46 -23 40 -11 Q45 1 33 5 L27 -13 Q18 -9 13 -15 Q2 -8 -7 -15 Q-17 -9 -25 -15Z" fill="#302529" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="maker-5">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#ffbd66" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdfc7" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdfc7" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdfc7" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#332d39" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="-14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-21 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M-26 2 l-7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M7 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M26 2 l7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-2.5 2 Q0 -1 2.5 2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="editor">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#6d597a" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#533834" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="-14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-21 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M-26 2 l-7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M7 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M26 2 l7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-2.5 2 Q0 -1 2.5 2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="owl-1">
+      <path d="M39 -6 C59 -24 62 -11 78 -22 L73 -9 L83 -5 Q71 4 47 -1 Q68 2 71 20 L61 16 L56 26 Q51 10 37 3Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M50 -6 Q62 -5 68 -10 M50 1 Q58 4 60 9" fill="none" stroke="#ad98b6" stroke-width="2"/>
+      <path d="M-53 55 Q-51 17 -25 15 H25 Q51 17 53 55 Q51 67 30 67 H-30 Q-51 67 -53 55Z" fill="#2f7d57" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-29 27 L0 57 L29 27" fill="none" stroke="#97ce9c" stroke-width="5"/>
+      <circle cx="0" cy="-1" r="44" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-41 -16 Q-49 -29 -44 -48 Q-26 -32 -17 -39 Q0 -46 17 -39 Q28 -33 44 -48 Q48 -27 41 -16" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -35 Q-33 -30 -23 -30 L-34 -23Z M37 -35 Q33 -30 23 -30 L34 -23Z" fill="#dd985a"/>
+      <path d="M0 -17 C-20 -41 -47 -21 -39 6 C-36 23 -15 35 0 37 C15 35 36 23 39 6 C47 -21 20 -41 0 -17Z" fill="#fffbef"/>
+      <ellipse cx="-26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <ellipse cx="26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <path d="M-11 -31 L-7 -27 M0 -34 V-29 M11 -31 L7 -27" fill="none" stroke="#dd985a" stroke-width="3.5"/>
+      <path d="M-8 7 Q0 -1 8 7 Q5 15 0 18 Q-5 15 -8 7Z" fill="#ffc45e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-42 -17 Q-19 -20 0 -13 Q20 -20 42 -17 Q46 -7 42 3 Q23 9 0 4 Q-23 9 -42 3 Q-46 -7 -42 -17Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-38 -12 Q-24 -14 -8 -10 M9 -10 Q22 -14 36 -12" fill="none" stroke="#a899b4" stroke-width="2.3"/>
+      <path d="M-36 0 Q-25 3 -18 1 M36 0 Q28 3 19 1" fill="none" stroke="#342f48" stroke-width="2"/>
+      <path d="M0 -10.5 l4.125 5.5 -4.125 5.5 -4.125 -5.5Z" fill="#ffd68b"/>
+      <path d="M42 -12 Q52 -16 53 -8 Q55 4 44 1Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 22 q4 6 8 0 M3 22 q4 6 8 0 M-4 28 q4 6 8 0" fill="none" stroke="#dd985a" stroke-width="2"/>
+    </g>
+    <g id="owl-2">
+      <path d="M39 -6 C59 -24 62 -11 78 -22 L73 -9 L83 -5 Q71 4 47 -1 Q68 2 71 20 L61 16 L56 26 Q51 10 37 3Z" fill="#6d597a" stroke="#1f2937" stroke-width="2"/>
+      <path d="M50 -6 Q62 -5 68 -10 M50 1 Q58 4 60 9" fill="none" stroke="#ad98b6" stroke-width="2"/>
+      <path d="M-53 55 Q-51 17 -25 15 H25 Q51 17 53 55 Q51 67 30 67 H-30 Q-51 67 -53 55Z" fill="#27674f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-29 27 L0 57 L29 27" fill="none" stroke="#97ce9c" stroke-width="5"/>
+      <circle cx="0" cy="-1" r="44" fill="#536987" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-41 -16 Q-49 -29 -44 -48 Q-26 -32 -17 -39 Q0 -46 17 -39 Q28 -33 44 -48 Q48 -27 41 -16" fill="#536987" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -35 Q-33 -30 -23 -30 L-34 -23Z M37 -35 Q33 -30 23 -30 L34 -23Z" fill="#94b2be"/>
+      <path d="M0 -17 C-20 -41 -47 -21 -39 6 C-36 23 -15 35 0 37 C15 35 36 23 39 6 C47 -21 20 -41 0 -17Z" fill="#fffbef"/>
+      <ellipse cx="-26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <ellipse cx="26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <path d="M-11 -31 L-7 -27 M0 -34 V-29 M11 -31 L7 -27" fill="none" stroke="#94b2be" stroke-width="3.5"/>
+      <path d="M-8 7 Q0 -1 8 7 Q5 15 0 18 Q-5 15 -8 7Z" fill="#ffc45e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-42 -17 Q-19 -20 0 -13 Q20 -20 42 -17 Q46 -7 42 3 Q23 9 0 4 Q-23 9 -42 3 Q-46 -7 -42 -17Z" fill="#6d597a" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-38 -12 Q-24 -14 -8 -10 M9 -10 Q22 -14 36 -12" fill="none" stroke="#a899b4" stroke-width="2.3"/>
+      <path d="M-36 0 Q-25 3 -18 1 M36 0 Q28 3 19 1" fill="none" stroke="#342f48" stroke-width="2"/>
+      <path d="M0 -10.5 l4.125 5.5 -4.125 5.5 -4.125 -5.5Z" fill="#ffd68b"/>
+      <path d="M42 -12 Q52 -16 53 -8 Q55 4 44 1Z" fill="#6d597a" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 22 q4 6 8 0 M3 22 q4 6 8 0 M-4 28 q4 6 8 0" fill="none" stroke="#94b2be" stroke-width="2"/>
+    </g>
+    <g id="owl-3">
+      <path d="M39 -6 C59 -24 62 -11 78 -22 L73 -9 L83 -5 Q71 4 47 -1 Q68 2 71 20 L61 16 L56 26 Q51 10 37 3Z" fill="#38445f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M50 -6 Q62 -5 68 -10 M50 1 Q58 4 60 9" fill="none" stroke="#ad98b6" stroke-width="2"/>
+      <path d="M-53 55 Q-51 17 -25 15 H25 Q51 17 53 55 Q51 67 30 67 H-30 Q-51 67 -53 55Z" fill="#408969" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-29 27 L0 57 L29 27" fill="none" stroke="#97ce9c" stroke-width="5"/>
+      <circle cx="0" cy="-1" r="44" fill="#975644" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-41 -16 Q-49 -29 -44 -48 Q-26 -32 -17 -39 Q0 -46 17 -39 Q28 -33 44 -48 Q48 -27 41 -16" fill="#975644" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -35 Q-33 -30 -23 -30 L-34 -23Z M37 -35 Q33 -30 23 -30 L34 -23Z" fill="#c87b5e"/>
+      <path d="M0 -17 C-20 -41 -47 -21 -39 6 C-36 23 -15 35 0 37 C15 35 36 23 39 6 C47 -21 20 -41 0 -17Z" fill="#fffbef"/>
+      <ellipse cx="-26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <ellipse cx="26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <path d="M-11 -31 L-7 -27 M0 -34 V-29 M11 -31 L7 -27" fill="none" stroke="#c87b5e" stroke-width="3.5"/>
+      <path d="M-8 7 Q0 -1 8 7 Q5 15 0 18 Q-5 15 -8 7Z" fill="#ffc45e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-42 -17 Q-19 -20 0 -13 Q20 -20 42 -17 Q46 -7 42 3 Q23 9 0 4 Q-23 9 -42 3 Q-46 -7 -42 -17Z" fill="#38445f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-38 -12 Q-24 -14 -8 -10 M9 -10 Q22 -14 36 -12" fill="none" stroke="#a899b4" stroke-width="2.3"/>
+      <path d="M-36 0 Q-25 3 -18 1 M36 0 Q28 3 19 1" fill="none" stroke="#342f48" stroke-width="2"/>
+      <path d="M0 -10.5 l4.125 5.5 -4.125 5.5 -4.125 -5.5Z" fill="#ffd68b"/>
+      <path d="M42 -12 Q52 -16 53 -8 Q55 4 44 1Z" fill="#38445f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 22 q4 6 8 0 M3 22 q4 6 8 0 M-4 28 q4 6 8 0" fill="none" stroke="#c87b5e" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="918" height="866" rx="18" fill="#fbfaf7" stroke="#dfd9ce" stroke-width="1.5"/>
+  <g id="key">
+    <text x="460" y="30" font-size="19" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="0.42">HOW IT WORKS — 1 COORDINATOR + 10 ISOLATED SUB-AGENTS</text>
+    <path d="M60 18 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+    <circle cx="51" cy="23" r="1.5" fill="#e9a84c"/>
+    <circle cx="69" cy="23" r="1.5" fill="#e9a84c"/>
+    <path d="M860 18 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+    <circle cx="851" cy="23" r="1.5" fill="#e9a84c"/>
+    <circle cx="869" cy="23" r="1.5" fill="#e9a84c"/>
+    <rect x="16" y="41" width="414" height="32" rx="16" fill="#edf7f5" stroke="#b8dfd7" stroke-width="1"/>
+    <circle cx="33" cy="57" r="5" fill="#2a9d8f"/>
+    <circle cx="46" cy="57" r="5" fill="#d98a2b"/>
+    <text x="239.0" y="61.5" font-size="12.6" font-weight="500" fill="#155e55" text-anchor="middle">Lightweight · Hydrogen / Sol / Sonnet (Scout · Makers)</text>
+    <rect x="442" y="41" width="460" height="32" rx="16" fill="#fef3ef" stroke="#efd0c4" stroke-width="1"/>
+    <circle cx="459" cy="57" r="5" fill="#e07a5f"/>
+    <circle cx="472" cy="57" r="5" fill="#6d597a"/>
+    <circle cx="485" cy="57" r="5" fill="#2f7d57"/>
+    <text x="694.5" y="61.5" font-size="12.6" font-weight="500" fill="#853f30" text-anchor="middle">Frontier · Astra / Opus / Neon (Coordinator · Editor · Judges)</text>
+  </g>
+  <g id="scout-and-verify">
+    <rect x="19" y="87" width="431" height="263" rx="13" fill="#e8e2d7"/>
+    <rect x="16" y="84" width="431" height="263" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <text x="33" y="112" font-size="17" font-weight="750" fill="#1f2937" text-anchor="start">1. Scout &amp; Verify</text>
+    <rect x="260" y="94" width="171" height="25" rx="12.5" fill="#edf7f5" stroke="#b8dfd7" stroke-width="1"/>
+    <text x="345.5" y="111" font-size="12.1" font-weight="650" fill="#1a7366" text-anchor="middle">1 Scout + Coordinator</text>
+    <ellipse cx="78" cy="241" rx="43" ry="5" fill="#e8e2d7"/>
+    <use xlink:href="#scout" transform="translate(71 183) scale(0.84)"/>
+    <g transform="translate(96 184) rotate(9)">
+      <path d="M12 12L34 34" fill="none" stroke="#1f2937" stroke-width="9"/>
+      <path d="M13 13L33 33" fill="none" stroke="#d98a2b" stroke-width="5"/>
+      <circle cx="0" cy="0" r="18" fill="#3d5a80" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="13.7" fill="#d6f2f3" stroke="#1f2937" stroke-width="1.5"/>
+      <path d="M-9 -2Q-8 -8 -2 -9 M2 8 L7 3" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M24 34 Q14 36 11 30 Q8 23 15 22 L21 20 Q27 19 24 25 Q31 27 24 34Z" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+    </g>
+    <g transform="translate(38 143) scale(0.63)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#2a9d8f"/>
+    </g>
+    <g transform="translate(113 151) scale(0.44)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#2a9d8f"/>
+    </g>
+    <rect x="142" y="142" width="137" height="38" rx="7" fill="#e8e2d7"/>
+    <rect x="139" y="139" width="137" height="38" rx="7" fill="#edf7f5" stroke="#80c4b9" stroke-width="1"/>
+    <text x="207.5" y="163" font-size="12.2" font-weight="700" fill="#17695d" text-anchor="middle">Task + Bottleneck</text>
+    <rect x="142" y="192" width="137" height="38" rx="7" fill="#e8e2d7"/>
+    <rect x="139" y="189" width="137" height="38" rx="7" fill="#edf7f5" stroke="#80c4b9" stroke-width="1"/>
+    <text x="207.5" y="213" font-size="12.2" font-weight="700" fill="#17695d" text-anchor="middle">Task + Mechanism</text>
+    <path d="M286 183h17m-5 -5 5 5 -5 5" fill="none" stroke="#2a9d8f" stroke-width="2"/>
+    <rect x="316" y="135" width="54" height="45" rx="5" fill="#e8e2d7"/>
+    <rect x="313" y="132" width="54" height="45" rx="5" fill="#eef3f8" stroke="#3d5a80" stroke-width="1.3"/>
+    <text x="340" y="150" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">Paper 1</text>
+    <path d="M323 158h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
+    <rect x="378" y="135" width="54" height="45" rx="5" fill="#e8e2d7"/>
+    <rect x="375" y="132" width="54" height="45" rx="5" fill="#eef3f8" stroke="#3d5a80" stroke-width="1.3"/>
+    <text x="402" y="150" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">Paper 2</text>
+    <path d="M385 158h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
+    <rect x="316" y="189" width="54" height="45" rx="5" fill="#e8e2d7"/>
+    <rect x="313" y="186" width="54" height="45" rx="5" fill="#eef3f8" stroke="#3d5a80" stroke-width="1.3"/>
+    <text x="340" y="204" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">Paper 3</text>
+    <path d="M323 212h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
+    <rect x="378" y="189" width="54" height="45" rx="5" fill="#e8e2d7"/>
+    <rect x="375" y="186" width="54" height="45" rx="5" fill="#eef3f8" stroke="#3d5a80" stroke-width="1.3"/>
+    <text x="402" y="204" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">Paper 4</text>
+    <path d="M385 212h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
+    <rect x="32" y="254" width="186" height="22" rx="11.0" fill="#edf7f5"/>
+    <text x="125.0" y="269.0" font-size="11.6" font-weight="600" fill="#17695d" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
+    <rect x="241" y="252" width="188" height="25" rx="6" fill="#fdf1f1" stroke="#e3b5b5" stroke-width="1"/>
+    <circle cx="258" cy="264.5" r="8.6" fill="#fdf1f1" stroke="#c94a4a" stroke-width="1.5"/>
+    <g transform="translate(258 264.5) scale(0.86)">
+      <path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#c94a4a" stroke-width="2.4"/>
+    </g>
+    <text x="342" y="269" font-size="12.1" font-weight="650" fill="#c94a4a" text-anchor="middle">Preprints / Rejects</text>
+    <rect x="32" y="289" width="398" height="46" rx="9" fill="#edf7f1"/>
+    <use xlink:href="#coordinator" transform="translate(52 307) scale(0.315)"/>
+    <text x="144" y="316.5" font-size="12" font-weight="700" fill="#2f7d57" text-anchor="middle">Official Venue Verified</text>
+    <circle cx="232" cy="312" r="9" fill="#2f7d57"/>
+    <g transform="translate(232 312) scale(0.9)">
+      <path d="M-5 0 L-1 4 L5 -4" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+    </g>
+    <rect x="248" y="300" width="176" height="24" rx="12.0" fill="#fef3ef"/>
+    <text x="336.0" y="316.0" font-size="11" font-weight="500" fill="#99452f" text-anchor="middle">Frontier · Astra / Opus / Neon</text>
+  </g>
+  <g id="prepare-cards">
+    <rect x="464" y="87" width="441" height="263" rx="13" fill="#e8e2d7"/>
+    <rect x="461" y="84" width="441" height="263" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <text x="477" y="112" font-size="15.6" font-weight="750" fill="#1f2937" text-anchor="start">2. Card Makers &amp; Blind Editor</text>
+    <rect x="750" y="94" width="137" height="25" rx="12.5" fill="#fdf6ea" stroke="#e8cfaa" stroke-width="1"/>
+    <text x="818.5" y="111" font-size="11.05" font-weight="650" fill="#924f13" text-anchor="middle">5 Makers → 1 Editor</text>
+    <ellipse cx="501" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
+    <use xlink:href="#maker-1" transform="translate(501 153) scale(0.395)"/>
+    <ellipse cx="546" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
+    <use xlink:href="#maker-2" transform="translate(546 153) scale(0.395)"/>
+    <ellipse cx="591" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
+    <use xlink:href="#maker-3" transform="translate(591 153) scale(0.395)"/>
+    <ellipse cx="636" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
+    <use xlink:href="#maker-4" transform="translate(636 153) scale(0.395)"/>
+    <ellipse cx="681" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
+    <use xlink:href="#maker-5" transform="translate(681 153) scale(0.395)"/>
+    <text x="591" y="200" font-size="12.3" font-weight="600" fill="#4b5563" text-anchor="middle">isolated · no history</text>
+    <rect x="498" y="208" width="186" height="22" rx="11.0" fill="#fdf6ea"/>
+    <text x="591.0" y="223.0" font-size="11.6" font-weight="600" fill="#924f13" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
+    <rect x="480" y="243" width="227" height="88" rx="9" fill="#e8e2d7"/>
+    <rect x="477" y="240" width="227" height="88" rx="9" fill="#fdf6ea" stroke="#e5c393" stroke-width="1"/>
+    <text x="590" y="264" font-size="14.1" font-weight="750" fill="#95510f" text-anchor="middle">1 source each:</text>
+    <text x="590" y="288" font-size="13.3" font-weight="550" fill="#1f2937" text-anchor="middle">problem / gap / insight /</text>
+    <text x="590" y="310" font-size="13.3" font-weight="550" fill="#1f2937" text-anchor="middle">mechanism / why</text>
+    <path d="M712 163h26m-5 -5 5 5 -5 5" fill="none" stroke="#d98a2b" stroke-width="2"/>
+    <ellipse cx="800" cy="190" rx="36" ry="4" fill="#e8e2d7"/>
+    <use xlink:href="#editor" transform="translate(796 151) scale(0.57)"/>
+    <g transform="translate(822 165) rotate(28)">
+      <rect x="-4" y="-23" width="8" height="36" rx="3" fill="#6d597a" stroke="#1f2937" stroke-width="1.7"/>
+      <path d="M-5 12H5 L6 17 L0 29 L-6 17Z" fill="#ffd18c" stroke="#1f2937" stroke-width="1.6"/>
+      <path d="M0 19V28 M-4 -16H4" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+      <circle cx="0" cy="18" r="1.4" fill="#1f2937"/>
+      <path d="M-4 7 Q-15 7 -13 0 Q-14 -6 -3 -6 Q3 -4 1 0 Q4 5 -4 7Z" fill="#ffdebc" stroke="#1f2937" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(845 141) scale(0.55)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#6d597a"/>
+    </g>
+    <text x="804" y="210" font-size="11.9" font-weight="550" fill="#6d597a" text-anchor="middle">Match tone and length</text>
+    <text x="804" y="228" font-size="11.9" font-weight="550" fill="#6d597a" text-anchor="middle">Strip brands and venues</text>
+    <text x="804" y="246" font-size="11.9" font-weight="700" fill="#6d597a" text-anchor="middle">max &lt;= 1.2x min</text>
+    <rect x="726" y="254" width="156" height="22" rx="11.0" fill="#f5f1f7"/>
+    <text x="804.0" y="269.0" font-size="11.6" font-weight="600" fill="#6d597a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Astra / Opus / Neon</text>
+    <rect x="724" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
+    <rect x="721" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
+    <text x="735" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A</text>
+    <path d="M735 315 l3.0 4 -3.0 4 -3.0 -4Z" fill="#e9a84c"/>
+    <rect x="758" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
+    <rect x="755" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
+    <text x="769" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B</text>
+    <path d="M769 315 l3.0 4 -3.0 4 -3.0 -4Z" fill="#e9a84c"/>
+    <rect x="792" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
+    <rect x="789" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
+    <text x="803" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+    <path d="M803 315 l3.0 4 -3.0 4 -3.0 -4Z" fill="#e9a84c"/>
+    <rect x="826" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
+    <rect x="823" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
+    <text x="837" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D</text>
+    <path d="M837 315 l3.0 4 -3.0 4 -3.0 -4Z" fill="#e9a84c"/>
+    <rect x="860" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
+    <rect x="857" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
+    <text x="871" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E</text>
+    <path d="M871 315 l3.0 4 -3.0 4 -3.0 -4Z" fill="#e9a84c"/>
+  </g>
+  <g id="blind-review">
+    <rect x="19" y="364" width="886" height="280" rx="13" fill="#e8e2d7"/>
+    <rect x="16" y="361" width="886" height="280" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <text x="33" y="387" font-size="18" font-weight="750" fill="#1f2937" text-anchor="start">3. Three Blind Judges × Two Stages</text>
+    <rect x="424" y="369" width="215" height="22" rx="11.0" fill="#edf7f1"/>
+    <text x="531.5" y="384.0" font-size="11.8" font-weight="500" fill="#2f7d57" text-anchor="middle">Frontier · Astra / Opus / Neon</text>
+    <rect x="649" y="369" width="237" height="22" rx="11" fill="#fef3ef"/>
+    <text x="767" y="384" font-size="11.8" font-weight="650" fill="#a4482c" text-anchor="middle">Private key · Your idea is card 3</text>
+    <g transform="translate(50 421) scale(0.8)">
+      <path d="M-14 -8 C0 -8 -4 8 13 8 M9 4 L14 8 L9 12 M-14 8 Q-8 8 -5 4 M3 -5 Q6 -8 13 -8 M9 -12 L14 -8 L9 -4" fill="none" stroke="#2f7d57" stroke-width="2.6"/>
+    </g>
+    <text x="74" y="426" font-size="14.4" font-weight="700" fill="#2f7d57" text-anchor="start">jury.py shuffle</text>
+    <g id="round-1">
+      <text x="48" y="458" font-size="13" font-weight="700" fill="#4b5563" text-anchor="middle">R1</text>
+      <rect x="74" y="439" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="71" y="436" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="83" y="458" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+      <rect x="103" y="439" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="100" y="436" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="112" y="458" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+      <rect x="132" y="439" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="129" y="436" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="141" y="458" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3</text>
+      <rect x="161" y="439" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="158" y="436" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="170" y="458" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4</text>
+      <rect x="190" y="439" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="187" y="436" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="199" y="458" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+      <rect x="239" y="399" width="646" height="62" rx="11" fill="#fcfefd"/>
+      <rect x="239" y="399" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <use xlink:href="#owl-1" transform="translate(276 425) scale(0.47)"/>
+      <text x="372" y="427" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 1</text>
+      <text x="372" y="445" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <path d="M448 410v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
+      <text x="455" y="424" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
+      <text x="455" y="445" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C &gt; A &gt; E &gt; B &gt; D</text>
+      <rect x="581" y="429" width="67" height="23" rx="11.5" fill="#f5f1f7"/>
+      <g transform="translate(593 440) scale(0.78)">
+        <path d="M-4 -1 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6d597a" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#6d597a"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="623" y="444.5" font-size="10.9" font-weight="700" fill="#6d597a" text-anchor="middle">locked</text>
+      <text x="669" y="424" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 2: + Evidence (optional)</text>
+      <text x="669" y="445" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">E &gt; D &gt; C &gt; A &gt; B</text>
+      <rect x="795" y="429" width="84" height="23" rx="11.5" fill="#edf7f1"/>
+      <g transform="translate(810 440) scale(0.78)">
+        <path d="M-4 0v-5a4 4 0 0 0 -8 0v1" fill="none" stroke="#2f7d57" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#2f7d57"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="847" y="444.5" font-size="10.9" font-weight="700" fill="#2f7d57" text-anchor="middle">unlocked</text>
+      <path d="M651 430h13m-5 -5 5 5 -5 5" fill="none" stroke="#2f7d57" stroke-width="2"/>
+    </g>
+    <g id="round-2">
+      <text x="48" y="504" font-size="13" font-weight="700" fill="#4b5563" text-anchor="middle">R2</text>
+      <rect x="74" y="485" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="71" y="482" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="83" y="504" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3</text>
+      <rect x="103" y="485" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="100" y="482" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="112" y="504" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4</text>
+      <rect x="132" y="485" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="129" y="482" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="141" y="504" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+      <rect x="161" y="485" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="158" y="482" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="170" y="504" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+      <rect x="190" y="485" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="187" y="482" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="199" y="504" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+      <rect x="239" y="467" width="646" height="62" rx="11" fill="#f8fcfa"/>
+      <rect x="239" y="467" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <use xlink:href="#owl-2" transform="translate(276 493) scale(0.47)"/>
+      <text x="372" y="495" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 2</text>
+      <text x="372" y="513" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <path d="M448 478v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
+      <text x="455" y="492" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
+      <text x="455" y="513" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C &gt; A &gt; D &gt; B &gt; E</text>
+      <rect x="581" y="497" width="67" height="23" rx="11.5" fill="#f5f1f7"/>
+      <g transform="translate(593 508) scale(0.78)">
+        <path d="M-4 -1 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6d597a" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#6d597a"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="623" y="512.5" font-size="10.9" font-weight="700" fill="#6d597a" text-anchor="middle">locked</text>
+      <text x="669" y="492" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 2: + Evidence (optional)</text>
+      <text x="669" y="513" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">D &gt; A &gt; C &gt; B &gt; E</text>
+      <rect x="795" y="497" width="84" height="23" rx="11.5" fill="#edf7f1"/>
+      <g transform="translate(810 508) scale(0.78)">
+        <path d="M-4 0v-5a4 4 0 0 0 -8 0v1" fill="none" stroke="#2f7d57" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#2f7d57"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="847" y="512.5" font-size="10.9" font-weight="700" fill="#2f7d57" text-anchor="middle">unlocked</text>
+      <path d="M651 498h13m-5 -5 5 5 -5 5" fill="none" stroke="#2f7d57" stroke-width="2"/>
+    </g>
+    <g id="round-3">
+      <text x="48" y="550" font-size="13" font-weight="700" fill="#4b5563" text-anchor="middle">R3</text>
+      <rect x="74" y="531" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="71" y="528" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="83" y="550" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5</text>
+      <rect x="103" y="531" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="100" y="528" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="112" y="550" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">1</text>
+      <rect x="132" y="531" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="129" y="528" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="141" y="550" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">2</text>
+      <rect x="161" y="531" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="158" y="528" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="170" y="550" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">3</text>
+      <rect x="190" y="531" width="24" height="34" rx="4" fill="#e8e2d7"/>
+      <rect x="187" y="528" width="24" height="34" rx="4" fill="#fffbef" stroke="#c3ad87" stroke-width="1"/>
+      <text x="199" y="550" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">4</text>
+      <rect x="239" y="535" width="646" height="62" rx="11" fill="#fcfefd"/>
+      <rect x="239" y="535" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <use xlink:href="#owl-3" transform="translate(276 561) scale(0.47)"/>
+      <text x="372" y="563" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 3</text>
+      <text x="372" y="581" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <path d="M448 546v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
+      <text x="455" y="560" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
+      <text x="455" y="581" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A &gt; B &gt; C &gt; D &gt; E</text>
+      <rect x="581" y="565" width="67" height="23" rx="11.5" fill="#f5f1f7"/>
+      <g transform="translate(593 576) scale(0.78)">
+        <path d="M-4 -1 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6d597a" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#6d597a"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="623" y="580.5" font-size="10.9" font-weight="700" fill="#6d597a" text-anchor="middle">locked</text>
+      <text x="669" y="560" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 2: + Evidence (optional)</text>
+      <text x="669" y="581" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A &gt; D &gt; B &gt; E &gt; C</text>
+      <rect x="795" y="565" width="84" height="23" rx="11.5" fill="#edf7f1"/>
+      <g transform="translate(810 576) scale(0.78)">
+        <path d="M-4 0v-5a4 4 0 0 0 -8 0v1" fill="none" stroke="#2f7d57" stroke-width="2"/>
+        <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#2f7d57"/>
+        <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+        <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+      </g>
+      <text x="847" y="580.5" font-size="10.9" font-weight="700" fill="#2f7d57" text-anchor="middle">unlocked</text>
+      <path d="M651 566h13m-5 -5 5 5 -5 5" fill="none" stroke="#2f7d57" stroke-width="2"/>
+    </g>
+    <text x="123" y="590" font-size="12" font-weight="600" fill="#4b5563" text-anchor="middle">3 distinct slots per card</text>
+    <rect x="32" y="606" width="854" height="25" rx="8" fill="#edf7f1"/>
+    <text x="459" y="623" font-size="12.5" font-weight="600" fill="#2f7d57" text-anchor="middle">No shared chat · No web or file tools · Order shuffled per round · Ticket-locked votes</text>
+  </g>
+  <g id="local-report">
+    <rect x="19" y="658" width="886" height="195" rx="13" fill="#e8e2d7"/>
+    <rect x="16" y="655" width="886" height="195" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <text x="33" y="682" font-size="18" font-weight="750" fill="#1f2937" text-anchor="start">4. Local Tally &amp; Decision Report</text>
+    <rect x="650" y="663" width="236" height="25" rx="12.5" fill="#eef3f8" stroke="#cedceb" stroke-width="1"/>
+    <text x="768" y="680" font-size="12.6" font-weight="650" fill="#3d5a80" text-anchor="middle">Stdlib Python · Zero API Calls</text>
+    <rect x="35" y="699" width="432" height="135" rx="10" fill="#e8e2d7"/>
+    <rect x="32" y="696" width="432" height="135" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="1"/>
+    <circle cx="48" cy="710" r="3.7" fill="#e07a5f"/>
+    <circle cx="61" cy="710" r="3.7" fill="#e9a84c"/>
+    <circle cx="74" cy="710" r="3.7" fill="#70c19b"/>
+    <text x="248" y="715" font-size="12" font-weight="600" fill="#e2e8f0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">jury.py report run</text>
+    <path d="M33 724H463" fill="none" stroke="#475364" stroke-width="1"/>
+    <text x="45" y="745" font-size="11.65" font-weight="500" fill="#bddbf7" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">$ python3 scripts/jury.py report run</text>
+    <text x="45" y="769" font-size="11.65" font-weight="500" fill="#ffffff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Idea Only  : Ranks [1, 2, 4]  Avg 2.33  (Tied #2)</text>
+    <text x="45" y="793" font-size="11.65" font-weight="500" fill="#ffda98" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">+ Evidence : Ranks [3, 2, 2]  Avg 2.33  (#2, spread down)</text>
+    <text x="45" y="817" font-size="11.65" font-weight="500" fill="#9fe6bc" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Leak check : PASS  |  Tickets : 6/6 valid</text>
+    <rect x="481" y="699" width="324" height="41" rx="8" fill="#e8e2d7"/>
+    <rect x="478" y="696" width="324" height="41" rx="8" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <g transform="translate(502 716)">
+      <circle cx="0" cy="0" r="15" fill="#eef3f8"/>
+      <path d="M-8 7 V-1 H-3 V7 M-3 7 V-8 H3 V7 M3 7 V-4 H8 V7 M-10 7H10" fill="none" stroke="#3d5a80" stroke-width="1.8"/>
+    </g>
+    <text x="526" y="713" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Relative Rank &amp; Head-to-Head</text>
+    <text x="526" y="729" font-size="11.55" font-weight="500" fill="#4b5563" text-anchor="start">Wins vs each of the 4 comparable papers</text>
+    <rect x="481" y="746" width="324" height="41" rx="8" fill="#e8e2d7"/>
+    <rect x="478" y="743" width="324" height="41" rx="8" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <g transform="translate(502 763)">
+      <circle cx="0" cy="0" r="15" fill="#edf7f5"/>
+      <path d="M-9 -7 H4 Q7 -7 7 -4 V1 Q7 4 4 4 H0 L-5 8 V4 H-7 Q-10 4 -10 0Z" fill="none" stroke="#2a9d8f" stroke-width="1.6"/>
+      <path d="M-6 -3H3 M-6 0H0 M4 7H7 L10 10 V-2" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+    </g>
+    <text x="526" y="760" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Evidence Shift &amp; Dissent</text>
+    <text x="526" y="776" font-size="11.55" font-weight="500" fill="#4b5563" text-anchor="start">What moved the rank + strongest objection</text>
+    <rect x="481" y="793" width="324" height="41" rx="8" fill="#e8e2d7"/>
+    <rect x="478" y="790" width="324" height="41" rx="8" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
+    <g transform="translate(502 810)">
+      <circle cx="0" cy="0" r="15" fill="#fdf6ea"/>
+      <path d="M-4 -9H4 M-3 -9V-2 L-9 6 Q-10 9 -6 9H6 Q10 9 9 6 L3 -2 V-9 M-5 3H5" fill="none" stroke="#d98a2b" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="1" fill="#d98a2b"/>
+    </g>
+    <text x="526" y="807" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">1 Lowest-Cost Test</text>
+    <text x="526" y="823" font-size="11.55" font-weight="500" fill="#4b5563" text-anchor="start">Single check to falsify the key assumption</text>
+    <ellipse cx="851" cy="808" rx="35" ry="4" fill="#e8e2d7"/>
+    <use xlink:href="#coordinator" transform="translate(841 751) scale(0.74)"/>
+    <g transform="translate(865 794) rotate(12) scale(0.88)">
+      <rect x="-19" y="-23" width="38" height="48" rx="5" fill="#c48a56" stroke="#1f2937" stroke-width="1.8"/>
+      <rect x="-15" y="-19" width="30" height="40" rx="2" fill="#fffbef" stroke="#1f2937" stroke-width="1.2"/>
+      <rect x="-8" y="-26" width="16" height="10" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.5"/>
+      <circle cx="0" cy="-3" r="9" fill="#2f7d57"/>
+      <g transform="translate(0 -3) scale(0.9)">
+        <path d="M-5 0 L-1 4 L5 -4" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+      </g>
+      <path d="M-8 11H8 M-8 15H3" fill="none" stroke="#d6cfc2" stroke-width="1.8"/>
+      <path d="M15 13 Q8 11 10 5 Q8 1 13 -1 L20 0 Q27 7 21 12Z" fill="#ffdebc" stroke="#1f2937" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(822 720) scale(0.68)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+    </g>
+    <g transform="translate(880 733) scale(0.55)">
+      <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+    </g>
+  </g>
+</svg>

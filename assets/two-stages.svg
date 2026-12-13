@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="410" viewBox="0 0 920 410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#1f2937" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
+  <title id="title">WHEN TO USE — WORKS BEFORE &amp; AFTER EXPERIMENTS</title>
+  <desc id="desc">Rank a story alone before experiments. With results, lock the idea rank, then unlock evidence and rank again. You can compare two ideas against the same four papers.</desc>
+  <defs>
+    <g id="scholar">
+      <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-20 30 Q0 52 20 30 L15 25 H-15Z" fill="#fffbef" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-25 50 L-27 66 M25 50 L27 66 M-4 48 L0 52 L4 48" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+      <circle cx="-34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="34" cy="4" r="6.5" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <circle cx="0" cy="0" r="35" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-34 3 C-43 -9 -40 -35 -18 -36 C-9 -45 20 -41 22 -33 C37 -31 41 -12 34 3 Q24 -1 23 -19 C15 -10 0 -9 -7 -13 L0 -21 C-8 -15 -15 -11 -26 -11 Q-27 0 -34 3Z" fill="#533834" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-24 -27 Q-18 -31 -12 -30 M-6 -33 Q-1 -35 6 -34" fill="none" stroke="#966551" stroke-width="2.5"/>
+      <ellipse cx="-23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="-14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-21 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M-26 2 l-7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="-14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <ellipse cx="23" cy="13" rx="5.6" ry="3.6" fill="#f2b5a0"/>
+      <circle cx="14" cy="3" r="11.5" fill="#ffefd9" stroke="#1f2937" stroke-width="2"/>
+      <path d="M7 0 q1 -4 5 -5" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M26 2 l7 -2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <ellipse cx="14" cy="4" rx="2.5" ry="3.6" fill="#1f2937"/>
+      <path d="M-2.5 2 Q0 -1 2.5 2" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-6 16 Q0 23 6 16" fill="none" stroke="#1f2937" stroke-width="2.4"/>
+    </g>
+    <g id="owl-1">
+      <path d="M39 -6 C59 -24 62 -11 78 -22 L73 -9 L83 -5 Q71 4 47 -1 Q68 2 71 20 L61 16 L56 26 Q51 10 37 3Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M50 -6 Q62 -5 68 -10 M50 1 Q58 4 60 9" fill="none" stroke="#ad98b6" stroke-width="2"/>
+      <path d="M-53 55 Q-51 17 -25 15 H25 Q51 17 53 55 Q51 67 30 67 H-30 Q-51 67 -53 55Z" fill="#2f7d57" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-29 27 L0 57 L29 27" fill="none" stroke="#97ce9c" stroke-width="5"/>
+      <circle cx="0" cy="-1" r="44" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-41 -16 Q-49 -29 -44 -48 Q-26 -32 -17 -39 Q0 -46 17 -39 Q28 -33 44 -48 Q48 -27 41 -16" fill="#ac643e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-37 -35 Q-33 -30 -23 -30 L-34 -23Z M37 -35 Q33 -30 23 -30 L34 -23Z" fill="#dd985a"/>
+      <path d="M0 -17 C-20 -41 -47 -21 -39 6 C-36 23 -15 35 0 37 C15 35 36 23 39 6 C47 -21 20 -41 0 -17Z" fill="#fffbef"/>
+      <ellipse cx="-26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <ellipse cx="26" cy="12" rx="6" ry="3.5" fill="#f2b5a0"/>
+      <path d="M-11 -31 L-7 -27 M0 -34 V-29 M11 -31 L7 -27" fill="none" stroke="#dd985a" stroke-width="3.5"/>
+      <path d="M-8 7 Q0 -1 8 7 Q5 15 0 18 Q-5 15 -8 7Z" fill="#ffc45e" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-42 -17 Q-19 -20 0 -13 Q20 -20 42 -17 Q46 -7 42 3 Q23 9 0 4 Q-23 9 -42 3 Q-46 -7 -42 -17Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-38 -12 Q-24 -14 -8 -10 M9 -10 Q22 -14 36 -12" fill="none" stroke="#a899b4" stroke-width="2.3"/>
+      <path d="M-36 0 Q-25 3 -18 1 M36 0 Q28 3 19 1" fill="none" stroke="#342f48" stroke-width="2"/>
+      <path d="M0 -10.5 l4.125 5.5 -4.125 5.5 -4.125 -5.5Z" fill="#ffd68b"/>
+      <path d="M42 -12 Q52 -16 53 -8 Q55 4 44 1Z" fill="#554a68" stroke="#1f2937" stroke-width="2"/>
+      <path d="M-11 22 q4 6 8 0 M3 22 q4 6 8 0 M-4 28 q4 6 8 0" fill="none" stroke="#dd985a" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="918" height="408" rx="18" fill="#fbfaf7" stroke="#dfd9ce" stroke-width="1.5"/>
+  <path d="M16 14 l3.75 5 -3.75 5 -3.75 -5Z" fill="#dfc99f"/>
+  <path d="M16 390 l3.75 5 -3.75 5 -3.75 -5Z" fill="#dfc99f"/>
+  <path d="M904 14 l3.75 5 -3.75 5 -3.75 -5Z" fill="#dfc99f"/>
+  <path d="M904 390 l3.75 5 -3.75 5 -3.75 -5Z" fill="#dfc99f"/>
+  <path d="M87 22 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+  <circle cx="78" cy="27" r="1.5" fill="#e9a84c"/>
+  <circle cx="96" cy="27" r="1.5" fill="#e9a84c"/>
+  <path d="M833 22 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
+  <circle cx="824" cy="27" r="1.5" fill="#e9a84c"/>
+  <circle cx="842" cy="27" r="1.5" fill="#e9a84c"/>
+  <text x="460" y="34" font-size="19" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="0.42">WHEN TO USE — WORKS BEFORE &amp; AFTER EXPERIMENTS</text>
+  <g id="before-experiments">
+    <rect x="20" y="53" width="417" height="263" rx="14" fill="#e8e2d7"/>
+    <rect x="17" y="50" width="417" height="263" rx="14" fill="#fdf6ea" stroke="#e5c393" stroke-width="1"/>
+    <rect x="30" y="60" width="155" height="27" rx="13.5" fill="#a4482c"/>
+    <text x="107.5" y="78.5" font-size="12.1" font-weight="750" fill="#ffffff" text-anchor="middle">Before Experiments</text>
+    <text x="303.5" y="79" font-size="16" font-weight="750" fill="#1f2937" text-anchor="middle">Ideation · Story Only</text>
+    <g id="idea-and-sprout">
+      <ellipse cx="224" cy="176" rx="98" ry="5" fill="#e8e2d7"/>
+      <circle cx="159" cy="142" r="32" fill="#ffefbf"/>
+      <circle cx="159" cy="142" r="26" fill="#ffe7a3"/>
+      <use xlink:href="#scholar" transform="translate(198 122) scale(0.8)"/>
+      <g transform="translate(148.4 118.8) scale(0.576)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(170.8 145.2) scale(0.36000000000000004)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(143.6 166.0) scale(0.384)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(160.4 144.4) rotate(-13) scale(0.8)">
+        <rect x="-24" y="-32" width="48" height="64" rx="9" fill="#ffe7a3"/>
+        <rect x="-21" y="-29" width="42" height="58" rx="7" fill="#ffcd64" stroke="#1f2937" stroke-width="2"/>
+        <rect x="-17" y="-25" width="34" height="50" rx="4" fill="#ffe6a2" stroke="#fffbef" stroke-width="1.4"/>
+        <path d="M0 14.5 l2.625 3.5 -2.625 3.5 -2.625 -3.5Z" fill="#d98a2b"/>
+      </g>
+      <text x="158.8" y="141.52" font-size="16.0" font-weight="800" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">?</text>
+      <g transform="translate(198 122) scale(0.8)">
+        <path d="M-29 66 Q-51 67 -55 47 L-39 41 Q-36 48 -26 48" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+        <path d="M-54 49 Q-64 41 -58 35 Q-53 30 -48 35 Q-48 26 -42 30 Q-37 33 -39 43Z" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+        <path d="M-50 53 L-39 49" fill="none" stroke="#ffb69c" stroke-width="3"/>
+      </g>
+      <g transform="translate(277 161)">
+        <path d="M0 -6 Q-3 -24 8 -34" fill="none" stroke="#2f7d57" stroke-width="2.4"/>
+        <path d="M0 -18 Q-16 -15 -20 -32 Q-2 -34 0 -18Z" fill="#8dc899" stroke="#2f7d57" stroke-width="1.5"/>
+        <path d="M2 -25 Q1 -42 21 -41 Q20 -26 2 -25Z" fill="#67b391" stroke="#2f7d57" stroke-width="1.5"/>
+        <path d="M-11 -26 L-1 -18 M13 -35 L2 -25" fill="none" stroke="#2f7d57" stroke-width="1.45"/>
+        <path d="M-14 -8 H14 L11 11 Q10 14 7 14 H-7 Q-10 14 -11 11Z" fill="#e07a5f" stroke="#1f2937" stroke-width="1.8"/>
+        <rect x="-16" y="-11" width="32" height="7" rx="2.5" fill="#ffbc96" stroke="#1f2937" stroke-width="1.7"/>
+        <path d="M0 1 l3.0 4 -3.0 4 -3.0 -4Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(125 119) scale(0.64)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(245 112) scale(0.86)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(309 149) scale(0.49)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+    </g>
+    <g id="story-fields">
+      <rect x="31" y="188" width="389" height="46" rx="9" fill="#ffffff" stroke="#e5c393" stroke-width="1"/>
+      <text x="44" y="206" font-size="12.4" font-weight="700" fill="#95510f" text-anchor="start">Cards compare framing only:</text>
+      <text x="225" y="226" font-size="13.1" font-weight="600" fill="#1f2937" text-anchor="middle">problem · gap · insight · method · why</text>
+      <rect x="250" y="192" width="163" height="20" rx="10" fill="#fdf1f1"/>
+      <circle cx="264" cy="202" r="6.4" fill="#fdf1f1" stroke="#c94a4a" stroke-width="1.5"/>
+      <g transform="translate(264 202) scale(0.64)">
+        <path d="M-4 -4 L4 4 M-4 4 L4 -4" fill="none" stroke="#c94a4a" stroke-width="2.4"/>
+      </g>
+      <text x="341" y="206" font-size="10.9" font-weight="650" fill="#ac343d" text-anchor="middle">No planned-exp hype</text>
+    </g>
+    <text x="225.5" y="255" font-size="12.1" font-weight="500" fill="#1f2937" text-anchor="middle">Answers: Is the core idea strong enough to invest months in?</text>
+    <rect x="31" y="265" width="389" height="39" rx="15" fill="#ffffff" stroke="#e5c393" stroke-width="1"/>
+    <text x="225.5" y="281" font-size="13.1" font-weight="750" fill="#95510f" text-anchor="middle">Example: Idea ranks [1, 2, 4] -&gt; Tied #2</text>
+    <text x="225.5" y="298" font-size="12.2" font-weight="550" fill="#4b5563" text-anchor="middle">(promising, mixed views)</text>
+  </g>
+  <g id="after-experiments">
+    <rect x="489" y="53" width="417" height="263" rx="14" fill="#e8e2d7"/>
+    <rect x="486" y="50" width="417" height="263" rx="14" fill="#edf7f1" stroke="#bfd9c8" stroke-width="1"/>
+    <rect x="499" y="60" width="115" height="27" rx="13.5" fill="#2f7d57"/>
+    <text x="556.5" y="78.5" font-size="12.1" font-weight="750" fill="#ffffff" text-anchor="middle">After Results</text>
+    <text x="752.5" y="79" font-size="13" font-weight="750" fill="#1f2937" text-anchor="middle">With Evidence · Two-Stage Re-rank</text>
+    <g id="evidence-and-judge">
+      <ellipse cx="695" cy="176" rx="110" ry="5" fill="#e8e2d7"/>
+      <g transform="translate(644 121) scale(0.82)">
+        <use xlink:href="#scholar" transform="translate(0 0)"/>
+        <path d="M24 58 Q42 42 51 36 L66 42 Q56 70 24 67" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+        <g transform="translate(58 23) rotate(9)">
+          <rect x="-29" y="-29" width="58" height="62" rx="7" fill="#eef3f8" stroke="#1f2937" stroke-width="2"/>
+          <rect x="-24" y="-24" width="48" height="52" rx="4" fill="#ffffff" stroke="#b2ccde" stroke-width="1.3"/>
+          <rect x="-16" y="8" width="8" height="10" rx="1.6" fill="#3d5a80"/>
+          <rect x="-4" y="1" width="8" height="17" rx="1.6" fill="#e9a84c"/>
+          <rect x="8" y="-6" width="8" height="24" rx="1.6" fill="#2a9d8f"/>
+          <path d="M-18 18H19" fill="none" stroke="#3d5a80" stroke-width="1.6"/>
+          <path d="M-17 1L-8 -10L0 -9L10 -17 M3 -17H10V-10" fill="none" stroke="#2f7d57" stroke-width="2.2"/>
+        </g>
+        <g transform="translate(9 2)">
+          <path d="M52 52 Q43 42 48 35 Q51 31 56 36 Q60 29 65 34 Q71 39 62 51Z" fill="#ffdebc" stroke="#1f2937" stroke-width="2"/>
+          <path d="M34 57 Q43 56 49 49 L63 50 Q56 66 34 65" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
+          <path d="M46 56L57 57" fill="none" stroke="#ffb69c" stroke-width="2.6"/>
+        </g>
+      </g>
+      <use xlink:href="#owl-1" transform="translate(765 134) rotate(-5) scale(0.625)"/>
+      <circle cx="718" cy="117" r="12" fill="#ffffff" stroke="#2f7d57" stroke-width="1.3"/>
+      <g transform="translate(719 117) scale(1.12)">
+        <g transform="translate(0 0) scale(0.78)">
+          <path d="M-4 0v-5a4 4 0 0 0 -8 0v1" fill="none" stroke="#2f7d57" stroke-width="2"/>
+          <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#2f7d57"/>
+          <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+          <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </g>
+      <g transform="translate(594 124) scale(0.71)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#2a9d8f"/>
+      </g>
+      <g transform="translate(801 105) scale(0.6)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+      <g transform="translate(681 98) scale(0.52)">
+        <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+      </g>
+    </g>
+    <g id="lock-and-rerank">
+      <rect x="500" y="188" width="389" height="46" rx="9" fill="#ffffff" stroke="#bfd9c8" stroke-width="1"/>
+      <rect x="506" y="195" width="171" height="32" rx="14" fill="#f5f1f7"/>
+      <g transform="translate(520 211) scale(1.15)">
+        <g transform="translate(0 0) scale(0.78)">
+          <path d="M-4 -1 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#6d597a" stroke-width="2"/>
+          <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#6d597a"/>
+          <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+          <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </g>
+      <text x="601.5" y="215.5" font-size="11.25" font-weight="700" fill="#6d597a" text-anchor="middle">1. Lock idea rank first</text>
+      <rect x="702" y="195" width="181" height="32" rx="14" fill="#edf7f1"/>
+      <g transform="translate(716 211) scale(1.15)">
+        <g transform="translate(0 0) scale(0.78)">
+          <path d="M-4 0v-5a4 4 0 0 0 -8 0v1" fill="none" stroke="#2f7d57" stroke-width="2"/>
+          <rect x="-7" y="-2" width="14" height="11" rx="2.6" fill="#2f7d57"/>
+          <circle cx="0" cy="2.5" r="1.5" fill="#ffffff"/>
+          <path d="M0 3v2" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </g>
+      <text x="802.5" y="215.5" font-size="11.25" font-weight="700" fill="#2f7d57" text-anchor="middle">2. Unlock data &amp; limits</text>
+      <path d="M682 211h14m-5 -5 5 5 -5 5" fill="none" stroke="#2f7d57" stroke-width="2"/>
+    </g>
+    <text x="694.5" y="255" font-size="12.1" font-weight="500" fill="#1f2937" text-anchor="middle">Answers: Does your evidence back the story, or expose a gap?</text>
+    <rect x="500" y="265" width="389" height="39" rx="15" fill="#ffffff" stroke="#bfd9c8" stroke-width="1"/>
+    <text x="694.5" y="281" font-size="13.1" font-weight="750" fill="#2f7d57" text-anchor="middle">Example: +Evidence [3, 2, 2] -&gt; Solid #2</text>
+    <text x="694.5" y="298" font-size="12.2" font-weight="550" fill="#4b5563" text-anchor="middle">(consensus tightens)</text>
+  </g>
+  <g id="after-results">
+    <rect x="386" y="105" width="148" height="55" rx="20" fill="#fbfaf7" stroke="#dfd9ce" stroke-width="1.3"/>
+    <text x="460" y="127" font-size="13.4" font-weight="700" fill="#3d5a80" text-anchor="middle">After results</text>
+    <circle cx="411" cy="143" r="4.5" fill="#d98a2b"/>
+    <path d="M418 143H509 M501 136L509 143L501 150" fill="none" stroke="#2f7d57" stroke-width="2.8"/>
+  </g>
+  <g id="two-idea-bonus">
+    <rect x="25" y="329" width="876" height="68" rx="13" fill="#e8e2d7"/>
+    <rect x="22" y="326" width="876" height="68" rx="13" fill="#eef3f8" stroke="#c2cedc" stroke-width="1"/>
+    <g transform="translate(74 358)">
+      <g transform="translate(22 5.8) rotate(20)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M2 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(11 1.45) rotate(10)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(0 0.0)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(-11 1.45) rotate(-10)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(-22 5.8) rotate(-20)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#e07a5f" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M2 6 l2.25 3 -2.25 3 -2.25 -3Z" fill="#e9a84c"/>
+      </g>
+    </g>
+    <text x="51" y="364" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A</text>
+    <g transform="translate(176 358)">
+      <g transform="translate(22 5.8) rotate(20)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M2 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(11 1.45) rotate(10)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(0 0.0)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(-11 1.45) rotate(-10)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M4 -8.25 l2.4375 3.25 -2.4375 3.25 -2.4375 -3.25Z" fill="#fffbef"/>
+      </g>
+      <g transform="translate(-22 5.8) rotate(-20)">
+        <rect x="-10" y="-16" width="20" height="32" rx="3" fill="#e07a5f" stroke="#1f2937" stroke-width="1.4"/>
+        <path d="M2 6 l2.25 3 -2.25 3 -2.25 -3Z" fill="#e9a84c"/>
+      </g>
+    </g>
+    <text x="153" y="364" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B</text>
+    <text x="125" y="364" font-size="13.8" font-weight="750" fill="#3d5a80" text-anchor="middle">vs</text>
+    <path d="M222 338v44" fill="none" stroke="#c2cedc" stroke-width="1.6"/>
+    <text x="239" y="347" font-size="15.4" font-weight="750" fill="#3d5a80" text-anchor="start">Bonus · Compare Two Own Ideas (A vs B):</text>
+    <text x="239" y="366" font-size="13.65" font-weight="500" fill="#1f2937" text-anchor="start">Put Idea A and Idea B against the exact same 4 published peers</text>
+    <text x="239" y="384" font-size="13.65" font-weight="500" fill="#1f2937" text-anchor="start">(idea-only or with evidence) to pick which route to bet on.</text>
+    <g id="bonus-emblem">
+      <g transform="translate(799 358) scale(0.85)">
+        <g transform="translate(-20 5.6) rotate(-28)">
+          <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#fffbef" stroke="#1f2937" stroke-width="1.6"/>
+          <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#e9a84c"/>
+        </g>
+        <g transform="translate(20 5.6) rotate(28)">
+          <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#fffbef" stroke="#1f2937" stroke-width="1.6"/>
+          <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#e9a84c"/>
+        </g>
+        <g transform="translate(-10 1.4) rotate(-14)">
+          <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.6"/>
+          <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+        </g>
+        <g transform="translate(10 1.4) rotate(14)">
+          <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#3d5a80" stroke="#1f2937" stroke-width="1.6"/>
+          <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+        </g>
+        <g transform="translate(0 0.0)">
+          <rect x="-8" y="-13" width="16" height="26" rx="3" fill="#e07a5f" stroke="#1f2937" stroke-width="1.6"/>
+          <path d="M0 -4.6 l3.4499999999999997 4.6 -3.4499999999999997 4.6 -3.4499999999999997 -4.6Z" fill="#fffbef"/>
+        </g>
+        <g transform="scale(-1 1)">
+          <path d="M31 17 Q54 15 61 -7" fill="none" stroke="#2f7d57" stroke-width="1.7"/>
+          <g transform="translate(41 13) rotate(13)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(49 9) rotate(-7)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(56 2) rotate(-23)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(60 -6) rotate(-35)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(40 -12) scale(0.65)">
+            <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+          </g>
+        </g>
+        <g transform="scale(1 1)">
+          <path d="M31 17 Q54 15 61 -7" fill="none" stroke="#2f7d57" stroke-width="1.7"/>
+          <g transform="translate(41 13) rotate(13)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(49 9) rotate(-7)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(56 2) rotate(-23)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(60 -6) rotate(-35)">
+            <path d="M0 0 Q1 -7 -6 -10 Q-7 -3 0 0 M1 1 Q7 4 13 -2 Q6 -5 1 1" fill="#2f7d57"/>
+          </g>
+          <g transform="translate(40 -12) scale(0.65)">
+            <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#e9a84c"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
