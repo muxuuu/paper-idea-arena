@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="868" viewBox="0 0 920 868" font-family="&quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, system-ui, -apple-system, sans-serif" xml:lang="zh-CN" fill="#1f2937" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
   <title id="title">怎么评？1 个总管带 10 个 AI 帮手，各干各的</title>
-  <desc id="desc">推荐用 Hydrogen / Sol / Sonnet 找论文、写卡片，用 Astra / Opus / Neon 做总管、匿名编辑和盲审评委。总管核对四篇同类论文的正式发表记录。五个写手把四篇论文和你的想法写成五张匿名卡。三位评委各自排好名次，再看数据重排。你的想法是 3 号卡，从并列第二变成了单独第二，评委的意见也更接近了。</desc>
+  <desc id="desc">推荐用低成本快模型找论文和写卡片，用主力模型做总管与匿名编辑，并优先调度三个不同模型家族担任盲审评委。总管核对四篇同类论文的正式发表记录，五个写手和匿名编辑拉齐五张匿名卡，三位隔离评委先锁立意再看数据重排。</desc>
   <defs>
     <g id="coordinator">
       <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
@@ -217,12 +217,12 @@
     <rect x="16" y="41" width="414" height="32" rx="16" fill="#edf7f5" stroke="#b8dfd7" stroke-width="1"/>
     <circle cx="33" cy="57" r="5" fill="#2a9d8f"/>
     <circle cx="46" cy="57" r="5" fill="#d98a2b"/>
-    <text x="239.0" y="61.5" font-size="12.2" font-weight="650" fill="#155e55" text-anchor="middle">轻量模型 · Hydrogen / Sol / Sonnet（找论文 · 写卡片）</text>
+    <text x="239.0" y="61.5" font-size="12.2" font-weight="650" fill="#155e55" text-anchor="middle">轻量档 · 低成本快模型（找论文 · 写卡片）</text>
     <rect x="442" y="41" width="460" height="32" rx="16" fill="#fef3ef" stroke="#efd0c4" stroke-width="1"/>
     <circle cx="459" cy="57" r="5" fill="#e07a5f"/>
     <circle cx="472" cy="57" r="5" fill="#6d597a"/>
     <circle cx="485" cy="57" r="5" fill="#2f7d57"/>
-    <text x="694.5" y="61.5" font-size="12.2" font-weight="650" fill="#853f30" text-anchor="middle">主力模型 · Astra / Opus / Neon（总管 · 匿名编辑 · 盲审评委）</text>
+    <text x="694.5" y="61.5" font-size="12.2" font-weight="650" fill="#853f30" text-anchor="middle">主力档 · 优先跨模型家族（总管 · 匿名编辑 · 盲审评委）</text>
   </g>
   <g id="scout-and-verify">
     <rect x="19" y="87" width="431" height="263" rx="13" fill="#e8e2d7"/>
@@ -270,7 +270,7 @@
     <text x="402" y="204" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">论文 4</text>
     <path d="M385 212h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
     <rect x="32" y="254" width="186" height="22" rx="11.0" fill="#edf7f5"/>
-    <text x="125.0" y="269.0" font-size="11.6" font-weight="600" fill="#17695d" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
+    <text x="125.0" y="269.0" font-size="11.6" font-weight="600" fill="#17695d" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">低成本快模型</text>
     <rect x="241" y="252" width="188" height="25" rx="6" fill="#fdf1f1" stroke="#e3b5b5" stroke-width="1"/>
     <circle cx="258" cy="264.5" r="8.6" fill="#fdf1f1" stroke="#c94a4a" stroke-width="1.5"/>
     <g transform="translate(258 264.5) scale(0.86)">
@@ -285,7 +285,7 @@
       <path d="M-5 0 L-1 4 L5 -4" fill="none" stroke="#ffffff" stroke-width="2.3"/>
     </g>
     <rect x="248" y="300" width="176" height="24" rx="12.0" fill="#fef3ef"/>
-    <text x="336.0" y="316.0" font-size="11" font-weight="600" fill="#99452f" text-anchor="middle">主力 · Astra / Opus / Neon</text>
+    <text x="336.0" y="316.0" font-size="11" font-weight="600" fill="#99452f" text-anchor="middle">脚本核验 + 主力模型</text>
   </g>
   <g id="prepare-cards">
     <rect x="464" y="87" width="441" height="263" rx="13" fill="#e8e2d7"/>
@@ -305,7 +305,7 @@
     <use xlink:href="#maker-5" transform="translate(681 153) scale(0.395)"/>
     <text x="591" y="200" font-size="12.3" font-weight="600" fill="#4b5563" text-anchor="middle">各写各的 · 互不串通</text>
     <rect x="498" y="208" width="186" height="22" rx="11.0" fill="#fdf6ea"/>
-    <text x="591.0" y="223.0" font-size="11.6" font-weight="600" fill="#924f13" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
+    <text x="591.0" y="223.0" font-size="11.2" font-weight="600" fill="#924f13" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">低成本快模型（可选轻量档）</text>
     <rect x="480" y="243" width="227" height="88" rx="9" fill="#e8e2d7"/>
     <rect x="477" y="240" width="227" height="88" rx="9" fill="#fdf6ea" stroke="#e5c393" stroke-width="1"/>
     <text x="590" y="264" font-size="14.1" font-weight="750" fill="#95510f" text-anchor="middle">每人只看 1 篇（隐去作者出处）</text>
@@ -328,7 +328,7 @@
     <text x="804" y="228" font-size="11.9" font-weight="550" fill="#6d597a" text-anchor="middle">擦掉模型名和刊会名</text>
     <text x="804" y="246" font-size="11.9" font-weight="700" fill="#6d597a" text-anchor="middle">字数差 &lt;= 1.2 倍</text>
     <rect x="726" y="254" width="156" height="22" rx="11.0" fill="#f5f1f7"/>
-    <text x="804.0" y="269.0" font-size="11.6" font-weight="600" fill="#6d597a" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Astra / Opus / Neon</text>
+    <text x="804.0" y="269.0" font-size="11.4" font-weight="600" fill="#6d597a" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">主力模型（严格隔离）</text>
     <rect x="724" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
     <rect x="721" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
     <text x="735" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A</text>
@@ -355,7 +355,7 @@
     <rect x="16" y="361" width="886" height="280" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
     <text x="33" y="387" font-size="18" font-weight="750" fill="#1f2937" text-anchor="start">3. 3 位评委打乱顺序盲排</text>
     <rect x="424" y="369" width="215" height="22" rx="11.0" fill="#edf7f1"/>
-    <text x="531.5" y="384.0" font-size="11.8" font-weight="600" fill="#2f7d57" text-anchor="middle">主力盲审 · Astra / Opus / Neon</text>
+    <text x="531.5" y="384.0" font-size="11.6" font-weight="600" fill="#2f7d57" text-anchor="middle">优先跨模型 · 3 家族盲审</text>
     <rect x="649" y="369" width="237" height="22" rx="11" fill="#fef3ef"/>
     <text x="767" y="384" font-size="11.8" font-weight="650" fill="#a4482c" text-anchor="middle">评委不知道 · 你的想法是 3 号卡</text>
     <g transform="translate(50 421) scale(0.8)">
@@ -517,7 +517,7 @@
     <text x="45" y="745" font-size="12.3" font-weight="500" fill="#bddbf7" text-anchor="start" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">$ python3 scripts/jury.py report run</text>
     <text x="45" y="769" font-size="12.3" font-weight="500" fill="#ffffff" text-anchor="start" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">只看想法 : 排 [1, 2, 4] 名  平均 2.33  (并列第 2)</text>
     <text x="45" y="793" font-size="12.3" font-weight="500" fill="#ffda98" text-anchor="start" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">加上数据 : 排 [3, 2, 2] 名  平均 2.33  (第 2, 意见更稳)</text>
-    <text x="45" y="817" font-size="12.3" font-weight="500" fill="#9fe6bc" text-anchor="start" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">泄题检查 : 通过  |  6 份有效选票</text>
+    <text x="45" y="817" font-size="12.3" font-weight="500" fill="#9fe6bc" text-anchor="start" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">一致率 W : 0.644  |  6 份有效选票</text>
     <rect x="481" y="699" width="324" height="41" rx="8" fill="#e8e2d7"/>
     <rect x="478" y="696" width="324" height="41" rx="8" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
     <g transform="translate(502 716)">

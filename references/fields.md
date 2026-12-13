@@ -1,14 +1,14 @@
-# 如何让五张卡回答同一类问题
+# Discipline & Research-Design Rubrics
 
-主控依照研究设计选择下列一行，将该行内容发给所有制卡员和评委。不要透露参照身份。学科名称不能代替研究设计。例如教育学的课堂干预与访谈研究使用不同口径。
+Select the single row matching the study's **research design** (not merely its department name — for example, a randomized classroom intervention and an interview study in education use different rows). Send the selected row verbatim to all drafters and judges without revealing reference identities.
 
-| 研究设计 | setup 证据从哪来 | results 实际得到什么 | limits 解释的边界 | 评委重点 |
+| Research Design | `setup` (Where evidence comes from) | `results` (What was actually found) | `limits` (Boundary of explanation) | Judge Focus |
 |---|---|---|---|---|
-| 计算与工程实验 | 任务、数据划分、预算、重复次数、强对照、指标方向 | 同条件下方法与基线的数值、波动 | 关键消融、失败条件、资源差异 | 对照公平，改动与收益之间有证据 |
-| 定量实证 | 样本与选择过程、测量、比较组、识别策略 | 主要效应或关联、单位与不确定性 | 混杂、偏差、缺失、外推范围 | 研究设计能否支持所声称的因果或相关结论 |
-| 质性或解释性研究 | 案例、访谈或史料选择，分析与解释路径 | 具体材料支持的发现，标明证据来源类型 | 反例、竞争解释、材料缺口与语境 | 从材料到解释的推理是否可追溯，是否处理不一致材料 |
-| 理论或形式化研究 | 前提、定义、已知结论与比较条件 | 已证明的命题、论证关键步骤或构造 | 必要假设、反例、尚未证明的步骤 | 推理是否有效，相对原有结论放宽了什么条件或解决了什么问题 |
+| **Computational & Engineering Experiments** | Task, splits, compute/data budget, seeds/repeats, strong baselines, metric direction | Method vs baseline values and variance under matched conditions | Key ablations, failure regimes, resource/assumption gaps | Fair baselines; causal link between mechanism and gain |
+| **Quantitative Empirical** | Sample & selection process, measurements, comparison groups, identification strategy | Primary effects or associations, units, and uncertainty intervals | Confounding, bias, missingness, external validity scope | Whether the design supports the claimed causal or correlational inference |
+| **Qualitative & Interpretive** | Cases, interviews, or archival corpus selection; analytical & interpretive method | Concrete evidence-backed findings with explicit source types | Counterexamples, rival explanations, corpus gaps, context bounds | Traceability from primary material to interpretation and handling of disconfirming cases |
+| **Theoretical & Formal** | Premises, definitions, prior results, and comparison conditions | Proved propositions, core proof ideas, or explicit constructions | Required assumptions, counterexamples, unproved steps | Validity of reasoning and what assumptions were relaxed or solved relative to prior work |
 
-纯立意阶段保留问题、目标命题或假说、洞察、方法或论证路径及成立理由。不得提前写出已观察到的结论、证明成功与否或计划做多少实验。结果阶段仅填确实存在的证据。没有对应设计的字段不要强塞数字。若研究类型不在表中，先从同类论文归纳一致的证据要求，无法建立共同标准时说明缺口。
+**General rule:** In `idea` mode, include only the problem, gap, target hypothesis/proposition, insight, mechanism/argument path, and rationale — omit observed findings, proof outcomes, or planned evaluation scale. In `results` mode, report only existing traceable evidence; never force numbers into designs where numbers do not belong. If a study falls outside the four rows, synthesize one shared evidence standard from the four verified peer papers first, or report a comparability gap.
 
-例子：教育访谈研究可以比较“学生如何解释同伴反馈”这一问题下不同的理论解释。只写“访谈显示该方案有效”无法核查。需要追溯访谈材料怎样支持解释、哪些材料与它冲突。主控只向评委发送去标识的概括，私人记录保留原文定位。
+**Non-CS Example:** An education interview study comparing how students interpret peer feedback can be blind-ranked against four published qualitative papers on the same question. Writing "interviews showed the approach works" is non-verifiable; the card must trace what interview patterns support the interpretation and what conflicting cases remain, while the coordinator keeps raw transcript locators private.

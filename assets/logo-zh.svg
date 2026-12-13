@@ -187,7 +187,7 @@
   <rect x="191" y="122" width="143" height="26" rx="13" fill="#edf7f5" stroke="#2a9d8f" stroke-width="1.1"/>
   <text x="262.5" y="139" font-size="12.3" font-weight="700" fill="#196b61" text-anchor="middle">10 个 AI 分工协作</text>
   <rect x="343" y="122" width="128" height="26" rx="13" fill="#edf7f1" stroke="#2f7d57" stroke-width="1.1"/>
-  <text x="407.0" y="139" font-size="12.3" font-weight="700" fill="#2f7d57" text-anchor="middle">3 位蒙眼评委</text>
+  <text x="407.0" y="139" font-size="12.0" font-weight="700" fill="#2f7d57" text-anchor="middle">跨模型 3 盲审</text>
   <rect x="480" y="122" width="129" height="26" rx="13" fill="#f5f1f7" stroke="#6d597a" stroke-width="1.1"/>
   <text x="544.5" y="139" font-size="12.3" font-weight="700" fill="#6d597a" text-anchor="middle">主流 Agent 通用</text>
   <text x="400" y="171" font-size="13" font-weight="500" fill="#6b7280" text-anchor="middle" xml:space="preserve">和真论文比排名  ·  先看想法再看数据  ·  全程匿名不透底</text>

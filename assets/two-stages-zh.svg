@@ -256,9 +256,9 @@
     <text x="153" y="364" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="&quot;Noto Sans Mono CJK SC&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B</text>
     <text x="125" y="364" font-size="13.8" font-weight="750" fill="#3d5a80" text-anchor="middle">vs</text>
     <path d="M222 338v44" fill="none" stroke="#c2cedc" stroke-width="1.6"/>
-    <text x="239" y="347" font-size="15.4" font-weight="750" fill="#3d5a80" text-anchor="start">还有第三种用法 · 两个想法二选一：</text>
-    <text x="239" y="366" font-size="15.1" font-weight="500" fill="#1f2937" text-anchor="start">把方案 A 和方案 B 放进同一组 4 篇真论文里分别盲排</text>
-    <text x="239" y="384" font-size="15.1" font-weight="500" fill="#1f2937" text-anchor="start">（立项前或出结果后都适用），直接比出先做哪条路线。</text>
+    <text x="239" y="347" font-size="15.0" font-weight="750" fill="#3d5a80" text-anchor="start">还有第三种用法 · 多方案对比（2 个及以上）：</text>
+    <text x="239" y="366" font-size="14.4" font-weight="500" fill="#1f2937" text-anchor="start">把多个候选放进同一组 4 篇真论文分别盲排（跨子方向则分场</text>
+    <text x="239" y="384" font-size="14.4" font-weight="500" fill="#1f2937" text-anchor="start">独立对标），立项前或出结果后都适用，直接比出先做哪条路线。</text>
     <g id="bonus-emblem">
       <g transform="translate(799 358) scale(0.85)">
         <g transform="translate(-20 5.6) rotate(-28)">

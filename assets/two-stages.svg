@@ -256,9 +256,9 @@
     <text x="153" y="364" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">B</text>
     <text x="125" y="364" font-size="13.8" font-weight="750" fill="#3d5a80" text-anchor="middle">vs</text>
     <path d="M222 338v44" fill="none" stroke="#c2cedc" stroke-width="1.6"/>
-    <text x="239" y="347" font-size="15.4" font-weight="750" fill="#3d5a80" text-anchor="start">Bonus · Compare Two Own Ideas (A vs B):</text>
-    <text x="239" y="366" font-size="13.65" font-weight="500" fill="#1f2937" text-anchor="start">Put Idea A and Idea B against the exact same 4 published peers</text>
-    <text x="239" y="384" font-size="13.65" font-weight="500" fill="#1f2937" text-anchor="start">(idea-only or with evidence) to pick which route to bet on.</text>
+    <text x="239" y="347" font-size="15.0" font-weight="750" fill="#3d5a80" text-anchor="start">Bonus · Compare Multiple Own Ideas (2+):</text>
+    <text x="239" y="366" font-size="13.4" font-weight="500" fill="#1f2937" text-anchor="start">Put 2+ ideas against the exact same 4 peers (or separate peer sets</text>
+    <text x="239" y="384" font-size="13.4" font-weight="500" fill="#1f2937" text-anchor="start">across subfields) to decide which route to bet on first.</text>
     <g id="bonus-emblem">
       <g transform="translate(799 358) scale(0.85)">
         <g transform="translate(-20 5.6) rotate(-28)">

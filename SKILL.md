@@ -1,33 +1,44 @@
 ---
 name: paper-idea-arena
-description: Paper Idea Arena. Blind-rank a research idea against four comparable conference or journal papers. 默认用于评价科研 Idea 的质量、相对竞争力和是否值得投入。用户说“帮我评价一下这个 Idea”“这个研究想法怎么样”“值得立项吗”“两个方案哪个更强”或要求五卡盲评时使用。每个候选与四篇同档主会中稿或正式发表的期刊论文匿名混排，先比立意，有证据再比综合表现。查重、生成想法和论文终审另走对应流程。
+description: Blind-rank a research idea against four verified peer-reviewed conference or journal papers using isolated, cross-model judges. Use when evaluating whether an idea is strong or worth pursuing, comparing two or more candidate directions, or testing whether empirical/analytical evidence strengthens a framing ("evaluate this idea", "is this worth doing", "which idea is stronger", "blind rank", "帮我评价这个 Idea", "值得立项吗", "五卡盲评"). Not for prior-art scoop checks, idea generation, or full-paper peer review.
 ---
 
-# Paper Idea Arena · 五卡盲评
+# Paper Idea Arena · 5-Card Blind Ranking
 
-回答“在这组可比工作中，我的想法排在哪，差距是什么”。辅助研究者决定投入，不设淘汰线，不推算录用概率。
+Answer one question: **among four comparable published peers, where does this idea rank, why does it win or lose, and what cheapest test could falsify it?** Supports research investment decisions; never sets an acceptance threshold or estimates acceptance odds.
 
-## 比较范围
+Always write anonymized cards and the final report in the **user's language**.
 
-先确定投稿渠道（会议或期刊）和贡献类型（如定量实证、质性研究、理论论证）。同一组的五项工作须有可比的研究问题和证据标准，按 [学科适配](references/fields.md) 选用一套口径，给所有制卡员和评委相同的口径。不能因为发表渠道相近就把不同体裁混排。论文之外的成果或缺乏合适参照的领域不强行出榜。
+## Scope & Comparability
 
-## 主控工作流
+1. Lock the target venue type (`conference` main track or `journal` peer-reviewed article), comparable venue scope, research design rubric from [fields.md](references/fields.md), mode (`idea` vs `results`), and workflow tier (`strict` default vs `light` optional). Ask at most one question at a time if a key input is missing.
+2. Select `idea` mode when only a concept exists, or when the user explicitly requests idea-only ranking. Select `results` mode only when traceable empirical measurements, qualitative findings, or completed proofs exist — never for planned experiments or unverified numbers.
+3. Require comparable research questions and evidence standards across all five cards. Pass the exact same discipline rubric from [fields.md](references/fields.md) to all drafters and judges. Do not mix incompatible genres solely because they share a venue; report a gap if no comparable peer set exists.
 
-1. 从当前请求和项目取一个想法、目标会议或期刊、同档范围和已有证据。缺关键输入时一次问一个问题。先锁定目标任务、输入条件、比较范围和模式。仅有立意用 `idea`，有可追溯的实测、质性发现或已完成的论证用 `results`。用户要纯立意时即使有数据也只做前者。仅有预期或来路不明的数字不能选后者。
-2. 按 [派发模板](references/dispatch.md) 调宿主原生 subagent 或 swarm。单个候选在主控之外共 10 个独立任务，依次为低成本文献员 1 → 低成本单篇制卡员 5（并行）→ 主力匿名编辑 1 → 主力评委 3（并行）。不继承对话。槽位有限就分批。宿主无法指定档位时沿用获准的当前模型并披露，不能声称已走低成本档。记录实际模型、任务 ID 和偏离计划的地方，不擅自换供应商。脚本仅管数据和计票。
-3. 主控打开官方录用或出版页面及论文原文，检查文献员的检索覆盖与抽取依据。先筛相同任务、关键约束、可用信息与可比较的贡献类型。合格者按任务吻合度、瓶颈、信息条件、方法接近程度依次排序，同等时优先较新。会议组优先近三届已公布录用的主会，期刊组优先近三年经同行评审正式发表的同类文章。只在同组内逐年扩大范围。保留查询、候选池、剔除理由和第四名相对下一篇的选择依据。固定最相近的四篇不同工作后再制卡，不按预期胜负挑对手。找不齐就报缺口，不能混入拒稿、仅有预印本的工作、非主会论文、已撤稿论文或同一工作的多个版本。
-4. 主控单独保管来源与映射。对五卡做匿名编辑后逐项回查原文，检查选择性摘录、文体、篇幅、数字精度、指代和跨卡暗示。若某条关键信息无法核对，退回修正或明确材料不足。不得替薄弱候选补强。按 [文件契约与命令](references/run.md) 生成盲包，收齐有效票才解盲。
-5. 按下方次序用用户的语言交付。原始材料、评语、检索与报告均放项目 `work/paper-idea-arena/<新运行名>/`，只把单轮包内容发评委。分享技能时不带运行目录。环境缺少隔离评委时仅交付已有盲包与待评说明，不自评冒充独立投票。文献或制卡阶段缺能力时说明具体缺口。
+## Coordinator Workflow
 
-## 两个自有想法互比
+1. **Commit the candidate framing.** If the user's idea contains undecided placeholders or multi-option hedging (e.g., "use either X or Y", "TBD"), resolve it into one concrete mechanism with the user before drafting. Undecided phrasing immediately exposes the candidate card during blind judging.
+2. **Scout & verify four comparable peers.** Dispatch one read-only scout using [dispatch.md](references/dispatch.md) with public problem descriptors only (never share unpublished solutions or private data). Prioritize same task, bottleneck, information constraints, and contribution type, breaking ties toward recent work (prefer the latest 3 editions/years; widen only within the same venue scope). Run [verify_refs.py](scripts/verify_refs.py) and/or inspect official publication/decision pages directly whenever `MANUAL_CHECK` occurs to confirm official publication status, venue, year, article type, and non-retraction. Reject preprints, datasets, workshops/non-main tracks (for conference main scope), rejected/withdrawn/bare submissions, retracted articles, and duplicate versions of the same work. Fix the 4 closest verified peers before drafting — never cherry-pick opponents by expected difficulty. Report a gap if fewer than 4 qualify.
+3. **Draft & blind-edit five equalized cards.** Follow [dispatch.md](references/dispatch.md) for isolation rules:
+   - **Strict tier (default, 1+10):** 5 isolated, tool-free Card Makers (one stripped source each) → 1 isolated Blind Editor.
+   - **Light tier (optional, 1+5):** when host concurrency is limited, screening 3+ ideas, or requested for speed, the coordinator drafts from stripped sources → **1 isolated Blind Editor (mandatory)** to remove coordinator bias and normalize tone, density, and length. Always record `workflow_tier` in `deck.json` and disclose it in the report.
+   - **Hard isolation rule:** Never place Card Makers, the Blind Editor, or Blind Judges in a shared-board / group-chat swarm where agents can read each other's messages or the workspace. If a host cannot spawn any isolated subagents at all, export the shuffled anonymous drafts (`D1..D5`) for blind editing in a fresh manual chat before building blind packets (or stop and report the capability gap).
+   - Audit edited cards against private source locators to verify fidelity, zero fabrication, mechanism-level abstraction (removing recognizable signature bundles from famous papers without erasing real technical differences), and balanced length (`max <= 1.20 * min`). Keep `private.json`, source mappings, and raw ballots strictly coordinator-only.
+4. **Build blind packets & run three isolated judges (prefer cross-model).** Prepare `run/` via [run.md](references/run.md) (`scripts/jury.py prepare`). Choose the strongest available judge panel:
+   - **Preferred (Cross-Model):** Run `scripts/judge_bridge.py detect`. If 2–3 known distinct model families are installed (e.g., `codex`, `claude`, `gemini`) or the user supplies explicit-family custom hooks (`cmd@<family>/<model>:...`), confirm external CLI usage and run `scripts/judge_bridge.py run`. Disclose each judge's actual `isolation` level honestly (do not claim hard tool-disabling for CLIs that rely on read-only sandboxing or prompt/workdir isolation).
+   - **Fallback A (Host Subagents):** If the host provides isolated, tool-free subagents across multiple models, assign distinct families; otherwise run 3 shuffled rounds on the active frontier model and disclose single-model limits.
+   - **Fallback B (Manual Export):** If no isolated judges are available, export the 3 ready-to-paste prompts with `scripts/jury.py prompt` and stop without self-judging.
+   - In `results` mode, **lock all three Phase-1 (`idea`) ballots first** before Phase-2 (`results`) packets unlock, and send Phase 2 to the **exact same judge model/family per round** (verified before dispatch; stateless Phase-2 handoff via `jury.py prompt ... results --stateless` strips Phase-1 recognition notes so named papers do not anchor Phase 2). Pass `--model`, `--family`, `--via`, `--isolation` to `jury.py vote`.
+5. **Unblind, tally & deliver.** Store run artifacts under `work/paper-idea-arena/<run-name>/` (add `work/paper-idea-arena/` to your project `.gitignore`, and never ship run directories when sharing the skill). Unblind only after all valid ballots are locked (`jury.py report`), then deliver in the exact report order below.
 
-先找对两者都可比的四篇同类参照论文。共用一次检索和四张定稿参照卡，两名候选各自独立制卡。匿名编辑一次统一六份草稿，主控分别组装两套“一名候选加四篇参照”的五卡包，参照卡逐字相同。两个运行目录分开，各派三名全新评委，互不共享上下文或选票。
+## Comparing Multiple Own Ideas (2+ Candidates)
 
-两组统一比较纯故事。双方都有可核验证据时再比较综合表现。并排报告各自名次和对同一篇参照的胜负，说明这是间接比较。若找不到四篇共同参照，说明缺口，不能用不同参照组的名次判定谁更强。
+- **Shared-problem candidates:** Find 4 verified peers comparable to all candidates. Draft all `4 + N` cards, run one Blind Editor over all `4 + N` drafts, assemble N separate 5-card decks with identical mode/venue scope/tier and verbatim identical reference cards (verify via `jury.py shared-check`), and run separate 3-judge panels using the **same model panel and discipline rubric** per run directory. Report ranks and per-peer head-to-head records side by side as an indirect comparison.
+- **Different-subfield candidates:** Run independent 5-card arenas with each candidate's own 4 closest peers, and explicitly warn at the top that ranks across different reference sets are not directly comparable.
 
-## 排名优先的报告
+## Rank-First Report Format
 
-- 首行写“本组并列第 X/5（如适用），三轮为 …，平均名次 …”。结果模式先报综合，再报纯故事。名次取平均名次从小到大的排序，同均值并列，后续跳位。显示所有五张卡的三轮、均值、总名次、我方对每篇几胜几负和被识别情况。平手不按文件次序破局。
-- 解释与相邻工作相比具体输赢在哪，引用匿名卡和原票。结果模式区分立意差距、证据成熟度和证据对机制的支持，解释哪些对比发生反转。若没有反转就直说。不同数据集的分数不直接相减。
-- 写出最强反对理由及分歧来自事实、假设还是偏好。列出可核实依据，未知处明示。给出一件成本最低、结果能改变投入判断的验证，说明什么结果会推翻核心假设。附四篇原文和录用或发表证明、年份、匹配理由及重要排除项。
-- 披露局限。四篇近邻是有选择的参照。同模型三轮只测换序和重复评判的稳定性。即使三轮一致也可能共同犯错。识别、证据不对称或评委分歧显著时紧邻排名标明。不得把卡片判断当成查重、实验复核或正式门禁。
+1. **Headline:** First line states rank, round ranks, mean rank, **panel diversity & isolation** (`Full cross-model` / `Partial cross-model` / `Single-model × 3` + isolation level), and tier (`strict` / `light`). In `results` mode, lead with `+Evidence`, then `Idea-only`. Break no ties arbitrarily (competition ranking: equal means tie, next rank skips). Show the 5-card summary table (place, rounds, per-round labels, mean, spread, candidate head-to-head wins, recognition), Kendall's W agreement, and an immediate warning banner if `elimination_risk` is true (`>=3` cards recognized in any single round OR `>=2` rounds flagged recognition), evidence is asymmetric, or judge spread is high. Keep contaminated ballots intact rather than cherry-picking.
+2. **Decisive Margins & Evidence Shift:** Explain why the candidate beat or lost to adjacent papers, citing anonymized card points and original ballots. In `results` mode, separate idea strength, evidence maturity, and mechanism support, noting which head-to-head pairs flipped (or stating clearly if none flipped). Never subtract raw scores across incompatible benchmarks or protocols.
+3. **Strongest Objection & Cheapest Falsification Test:** State the toughest objection and classify disagreements (fact vs assumption vs preference), separating verified facts from unknowns. Prescribe one lowest-cost test whose outcome would change the investment decision, specifying what result falsifies the core assumption.
+4. **Verified Peers & Limitations:** List all 4 peer papers with official proof URLs, publication year, verification status, comparability rationale, and notable exclusions. Close with honest limits: 4 neighbors are a selective anchor; single-model panels only test order/repeat stability; even cross-model unanimity can share blind spots; cards never replace prior-art checks, experimental verification, or peer review.

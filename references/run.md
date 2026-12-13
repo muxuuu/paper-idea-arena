@@ -1,38 +1,127 @@
-# 文件契约与命令
+# Data Contract & CLI Commands
 
-需要 Python 3.8+，仅标准库。在本次工作目录执行，J 指向技能目录下的 scripts/jury.py。主控准备 UTF-8 的 deck.json，禁止发给评委。
+Requires **Python 3.8+ (standard library only, zero external packages)**. Run commands inside your project working directory; set `S` to this skill's `scripts/` directory. Keep `deck.json`, `private.json`, source mappings, and raw ballots strictly coordinator-only, and add `work/paper-idea-arena/` to your project `.gitignore`.
 
-- 顶层 `{"mode":"idea","venue_type":"conference","venues":["目标刊会","同档刊会"],"cards":[...]}`。venue_type 取 conference（默认，主会）或 journal（期刊）。venues 仅写同一组内确认可用的刊会。cards 恰好 1 个 candidate 和 4 个 reference，顺序任意。
-- 每项必填 role、title（内部唯一题名）、aliases（身份标识字符串数组，可空，包括方法品牌、项目代号等）、source（私有原文与分字段定位字符串，有证据时加对应定位）、text。禁用词不要包含通用技术词。
-- reference 另填 venue、year（整数）、proof（唯一的官方单篇页面 URL）、match（为何可比及差异）。会议组逐篇核验后填 `"verified_main":true`，期刊组逐篇核验后填 `"verified_published":true`。两种标记互斥。脚本只检查结构，不联网证实出版状态或语义。
-- text 为五个单行字符串 problem、gap、insight、mechanism、why。results 模式另加 setup、results、limits 三个单行字符串。具体内容按派发模板。以下仅演示单条结构，链接为占位示例，不可当论文使用。
+## `deck.json` Schema (UTF-8)
+
+- Top-level keys:
+  - `mode`: `"idea"` or `"results"`
+  - `venue_type`: `"conference"` (default, main track) or `"journal"` (peer-reviewed article)
+  - `venues`: non-empty list of in-scope venue names (dynamically banned from card text)
+  - `workflow_tier` *(optional)*: `"strict"` (default, 1+10) or `"light"` (1+5)
+  - `extra_banned` *(optional)*: additional sensitive terms (e.g., author surnames, proprietary dataset codes) to ban from cards
+  - `cards`: array of exactly **1 `candidate`** + **4 `reference`** objects (any order)
+- Required fields on every card:
+  - `role`: `"candidate"` or `"reference"`
+  - `title`: unique internal title (dynamically banned from card text)
+  - `aliases`: array of identity strings to ban (method brands, codenames; may be `[]`, omit generic technical terms)
+  - `source`: private source path/citation and field-by-field locators
+  - `text`: object with 5 single-line strings (`problem`, `gap`, `insight`, `mechanism`, `why`); in `results` mode, add 3 single-line strings (`setup`, `results`, `limits`)
+- Additional required fields on every `reference` card:
+  - `venue` (must appear in top-level `venues`), `year` (int), `proof` (unique paper-specific official publication/decision URL), `match` (comparability rationale & key differences), optional `doi`
+  - Exactly one verification flag matching `venue_type`: `"verified_main": true` for conferences, or `"verified_published": true` for journals (mutually exclusive).
+
+Example reference card (placeholder URL for schema illustration only):
 
 ```json
 {
-  "role":"reference", "title":"示例私有题名", "aliases":["ExampleModel"],
-  "venue":"示例会议", "year":2025, "verified_main":true,
-  "proof":"https://example.org/papers/1", "source":"原文第 1 节动机，第 3 节公式 2",
-  "match":"同为缺测下的在线预测，观测频率不同",
-  "text":{
-    "problem":"跨站点预测依赖传感器的非均匀观测序列。",
-    "gap":"不同轮询周期让到达频率混入站点信息。",
-    "insight":"将固定采样节律与异常触发的额外观测分离。",
-    "mechanism":"按通道拟合周期强度，用剩余强度更新状态。",
-    "why":"若轮询规律可估计，残差能保留异常突发信号。"
+  "role": "reference",
+  "title": "Example Internal Title",
+  "aliases": ["ExampleMethod"],
+  "venue": "ExampleVenue",
+  "year": 2025,
+  "verified_main": true,
+  "proof": "https://example.org/papers/1",
+  "source": "Section 1 motivation; Section 3 Eq. 2",
+  "match": "Same irregular-sampling forecasting bottleneck under different sensing rates",
+  "text": {
+    "problem": "Cross-site forecasting relies on irregularly sampled sensor streams.",
+    "gap": "Fixed polling schedules confound site identity with arrival intensity.",
+    "insight": "Separate periodic polling rhythms from event-triggered observations.",
+    "mechanism": "Estimate per-channel periodic intensity and update state from residual arrivals.",
+    "why": "When polling regularity is estimable, residual timing isolates genuine burst events."
   }
 }
 ```
 
+## 1. Optional Reference Verification (`$S/verify_refs.py`)
+
+Separately checks URL reachability, positive bibliographic metadata/type, claimed venue and year consistency, and retraction status across OpenReview, Crossref (`updated-by`, `update-to`, `relation`), OpenAlex (`is_retracted`), and Highwire HTML meta tags. Rejects 404s, preprint servers, datasets, workshops/non-main or rejected/withdrawn/bare OpenReview submissions, retracted papers, and major year mismatches. Anti-bot / HTTP 403 pages or metadata-free 200 pages are marked `MANUAL_CHECK` (never bypassed or falsely passed).
+
 ```bash
-python3 "$J" prepare run deck.json
-# 每轮 n 为 1、2、3，先发 run/1-idea.json 的内容，保存原评委 JSON 回复
-python3 "$J" vote run 1 reply-1-idea.json
-# 仅 results 模式，成功后再发 run/1-results.json 内容给同一评委
-python3 "$J" vote run 1 reply-1-results.json
-# 其余两轮同理。所有票到齐后执行
-python3 "$J" report run > tally.json
+# Verify all references in deck.json (or a non-empty JSON list of reference objects)
+python3 "$S/verify_refs.py" deck.json
+
+# Verify a single official proof URL
+python3 "$S/verify_refs.py" --url "https://doi.org/10.xxxx/yyyy" --title "Paper Title" --venue "Nature Human Behaviour" --year 2025 --venue-type journal
 ```
 
-run 必须为新目录。只把单个包的 JSON 内文和对应模板传入无工具会话，不能给目录权限。private.json、原票、来源和 tally.json 只供主控。票据将回复绑定到轮次和阶段，写入后脚本拒绝覆盖。主控仍须记录真实会话，检查评语与标签一致。文件保存在本地，脚本不提供加密、访问隔离或评委身份认证。
+Exit codes: `0` all PASS, `1` one or more `MANUAL_CHECK` (pass `--allow-manual` after manual verification), `2` one or more hard `FAIL` or invalid/empty input.
 
-report 输出每阶段 ranking 和 recognition。place 是总名次，ranks 是三轮名次，spread 是最大与最小名次差。每个参照的 candidate_wins 是候选排在它之前的轮数。reasons 和 recognition 里出现的字母仅适用于该轮，引用时按每行 labels 查看这篇工作在各轮对应的字母。
+## 2. Offline Jury Lifecycle (`$S/jury.py`)
+
+Purely offline (zero network, zero model calls). `run/` must be a new directory (created `0o700`). In `results` mode, all three Phase-1 (`idea`) ballots must be locked before Phase-2 (`results`) packets unlock.
+
+```bash
+# Validate deck, check leaks/hedging/length balance, and generate 3 derangement packets
+python3 "$S/jury.py" prepare run deck.json
+
+# Optional: verify N candidate decks share identical conditions and verbatim 4 reference cards
+python3 "$S/jury.py" shared-check candA/deck.json candB/deck.json
+
+# Render a leak-free prompt for Round n (1..3) — never touches private.json
+python3 "$S/jury.py" prompt run 1 idea --profile "<one-line rubric from fields.md>"
+
+# Validate & lock a ballot (write-once; pass judge metadata for cross-model & isolation reporting)
+python3 "$S/jury.py" vote run 1 reply-1-idea.json \
+  --model gpt-5.4 --family openai --via codex-cli --isolation sandbox_workdir
+
+# After ALL 3 idea ballots lock in results mode, render stateless Phase-2 prompt (omits Phase-1 recognition)
+python3 "$S/jury.py" prompt run 1 results --stateless --profile "<same rubric>"
+python3 "$S/jury.py" vote run 1 reply-1-results.json \
+  --model gpt-5.4 --family openai --via codex-cli --isolation sandbox_workdir
+
+# Unblind and tally once all rounds are locked
+python3 "$S/jury.py" report run > tally.json
+```
+
+## 3. Optional Cross-Model Multi-CLI Bridge (`$S/judge_bridge.py`)
+
+Runs each round in a fresh empty temporary directory with `PWD`/`OLDPWD` sanitized and UTF-8 I/O, performs preflight checks on all 3 specs and Phase-2 judge consistency **before** invoking any model, refuses to lock on non-zero exit codes, and repairs malformed JSON by returning the judge's own previous reply with format-only fix instructions. Pass API credentials via controlled environment variables rather than inline `cmd:` arguments.
+
+| Adapter | CLI Isolation Flags | Reported `isolation` Level |
+|---|---|---|
+| `claude` | `--tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence` | `tool_disabled` |
+| `codex` | `exec --sandbox read-only --ephemeral --skip-git-repo-check --ignore-rules -C <tmp>` | `sandbox_workdir` |
+| `gemini` | `-p "" --approval-mode plan` in empty `<tmp>` | `prompt_and_workdir` |
+| `agy` | `--print --disable-slash-commands --sandbox` in empty `<tmp>` (requires `:model` to infer family) | `prompt_and_workdir` |
+| `cmd@...` | Runs `shlex.split` command in empty `<tmp>` (`shell=False`); user-trusted boundary | `custom_trusted_boundary` |
+
+```bash
+# Inspect locally installed CLIs, families, and isolation levels (offline, no execution)
+python3 "$S/judge_bridge.py" detect
+
+# Dry-run to inspect exact commands before executing (custom cmd args are redacted)
+python3 "$S/judge_bridge.py" run run idea --auto --dry-run
+
+# Run 3 judges in parallel and automatically validate + lock ballots
+python3 "$S/judge_bridge.py" run run idea --judges codex,claude,gemini --profile "<rubric>"
+
+# Resume only unfinished rounds if one judge timed out
+python3 "$S/judge_bridge.py" run run idea --judges codex,claude,gemini --resume
+
+# In results mode (after all 3 idea ballots lock), run Phase 2 with the exact same 3 judges
+python3 "$S/judge_bridge.py" run run results --judges codex,claude,gemini --profile "<rubric>"
+
+# Mix built-in CLIs with a custom wrapper (explicit family required to count toward diversity)
+python3 "$S/judge_bridge.py" run run idea --judges "codex:gpt-5.4,claude:opus,cmd@xai/grok:my-grok-wrapper"
+```
+
+## Tally Output (`$S/jury.py report`)
+
+Each phase (`results` then `idea` in `results` mode, or `idea` alone) includes:
+- `ranking`: sorted by competition `place`, with `title`, `role`, `ranks`, `labels` (per-round A–E mapping), `mean`, `spread`, `candidate_wins` (for references), and `reasons`
+- `panel`: per-round `{round, model, family, via, isolation}`, `distinct_families` (counting only verified non-`unknown`/`custom` families), `unknown_family_rounds`, `isolation_levels`, and `diversity` (`full-cross-model` | `partial-cross-model` | `single-model` | `partial-undisclosed` | `undisclosed`)
+- `agreement`: `candidate_spread` and exact `kendall_w` (0.0–1.0)
+- `recognition` and `recognition_summary` (`flagged_rounds`, `per_round_counts`, `max_cards_in_round`, `per_card_hits`, `elimination_risk`, `notes`)
+- Top-level `workflow` (`mode`, `venue_type`, `workflow_tier`) and, in `results` mode, `mode_shift` (`cards` rank deltas and `flipped_pairs`).
