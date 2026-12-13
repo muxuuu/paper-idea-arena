@@ -164,7 +164,7 @@ def detect_clis(which=shutil.which):
     )
 
 
-def build_command(parsed, workdir, out_file):
+def build_command(parsed, workdir, out_file, prompt=None):
     """Construct an isolated subprocess argv for the given adapter."""
     backend = parsed['backend']
     model = parsed.get('explicit_model')
@@ -209,7 +209,6 @@ def build_command(parsed, workdir, out_file):
     if backend == 'agy':
         cmd = [
             'agy',
-            '--print',
             '--disable-slash-commands',
             '--sandbox',
             '--output-format',
@@ -217,6 +216,7 @@ def build_command(parsed, workdir, out_file):
         ]
         if model:
             cmd.extend(['--model', model])
+        cmd.append(f'--print={prompt if prompt is not None else "<prompt>"}')
         return cmd, False
     if backend == 'cmd':
         return list(parsed['argv']), False
@@ -294,19 +294,23 @@ def extract_json(text, expected_ticket=None, expected_phase=None):
 
 
 def _default_runner(cmd, prompt, cwd, timeout):
+    uses_argv_prompt = any(a.startswith('--print=') for a in cmd)
+    kwargs = dict(
+        text=True,
+        encoding='utf-8',
+        errors='replace',
+        capture_output=True,
+        cwd=str(cwd),
+        env=_clean_env(cwd),
+        timeout=timeout,
+        check=False,
+    )
+    if uses_argv_prompt:
+        kwargs['stdin'] = subprocess.DEVNULL
+    else:
+        kwargs['input'] = prompt
     try:
-        proc = subprocess.run(
-            cmd,
-            input=prompt,
-            text=True,
-            encoding='utf-8',
-            errors='replace',
-            capture_output=True,
-            cwd=str(cwd),
-            env=_clean_env(cwd),
-            timeout=timeout,
-            check=False,
-        )
+        proc = subprocess.run(cmd, **kwargs)
         return proc.returncode, proc.stdout, proc.stderr
     except subprocess.TimeoutExpired:
         return 124, '', f'timed out after {timeout}s'
@@ -398,7 +402,7 @@ def run_single_round(
         with tempfile.TemporaryDirectory(prefix=f'arena-r{round_num}-') as tmp:
             tmp_path = Path(tmp)
             out_file = tmp_path / 'last_message.txt'
-            cmd, uses_out_file = build_command(parsed, tmp_path, out_file)
+            cmd, uses_out_file = build_command(parsed, tmp_path, out_file, prompt=active_prompt)
             rc, stdout, stderr = runner(cmd, active_prompt, tmp_path, timeout)
             if rc != 0:
                 reason = 'timeout' if rc == 124 else f'non-zero exit code {rc}'

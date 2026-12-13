@@ -31,6 +31,12 @@ class JudgeBridgeTest(unittest.TestCase):
         self.assertEqual(a_def['family'], 'unknown')
         a_mod = judge_bridge.parse_spec('agy:gemini-2.5-pro')
         self.assertEqual(a_mod['family'], 'google')
+        agy_cmd, uses_out = judge_bridge.build_command(a_mod, Path('/tmp/x'), Path('/tmp/o'), prompt='hello world')
+        self.assertFalse(uses_out)
+        self.assertIn('--print=hello world', agy_cmd)
+        self.assertNotIn('--print', agy_cmd)
+        agy_dry, _ = judge_bridge.build_command(a_mod, Path('/tmp/x'), Path('/tmp/o'))
+        self.assertIn('--print=<prompt>', agy_dry)
 
         # custom command without explicit family -> unknown (never counted as a model family).
         u_cmd = judge_bridge.parse_spec('cmd:python3 my_judge.py --secret-flag')
