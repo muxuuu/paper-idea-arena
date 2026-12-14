@@ -10,9 +10,10 @@ Assemble each worker message from ONLY: **Common Guardrail** + **Role Task** + *
 | **Scout** | 1 / 1 | Lightweight | Public problem/constraint descriptors only | Read-only search/fetch; never receives unpublished candidate solution |
 | **Card Maker** | 5 / 0 | Lightweight (parallel) | 1 de-identified source text only | **No tools, no web, no files, no history, no shared board** |
 | **Blind Editor** | 1 / 1 | Frontier | Shuffled drafts (`D1..D5`, or `D1..D(4+N)`) without sources | **No tools, no web, no files, no history, no shared board** |
+| **Blind Red-Team Gate** | 1 / 0 *(Strict)* | Frontier | Edited shuffled cards (`D1..D5`) without sources | **No tools, no web, no files, no history, no shared board** |
 | **Blind Judge** | 3 / 3 | Frontier (**prefer 3 distinct families**) | Single-round blind packet JSON only | **Isolated fresh context, never on a shared board; declare actual CLI/host isolation level** |
 
-**Shared-board prohibition:** Never run Card Makers, the Blind Editor, or Blind Judges inside a group-chat / shared-message-board swarm where workers can observe sibling outputs. Only the read-only Scout (or parallel scouts in multi-subfield runs) may use a shared board.
+**Shared-board & workspace-rule prohibition:** Never run Card Makers, the Blind Editor, the Blind Red-Team Gate, or Blind Judges inside a group-chat / shared-message-board swarm, or inside a project directory whose host auto-injects local `AGENTS.md`/`CLAUDE.md` rules into worker context. Run isolated workers from an empty temporary directory. Only the read-only Scout (or parallel scouts in multi-subfield runs) may use a shared board.
 
 **Common Guardrail** (prepend to every worker; for Card Maker, Blind Editor, and Blind Judge, include the second sentence):
 
@@ -30,13 +31,18 @@ Use a lightweight model with public search/fetch capability. Send only publicly 
 
 ---
 
-## 2. Single-Paper Card Maker (× 5 in Strict tier; coordinator drafts in Light tier)
+## 2. Step 0 Source Parity & Single-Paper Card Maker (× 5 in Strict tier; coordinator drafts in Light tier)
 
-Strip title, authors, affiliations, venue, citations to self, and publication cues from every source before drafting (apply the same rules to the candidate). In `idea` mode, also remove results sections, result figures/tables, and conclusion sentences stating outcomes. Send the exact same prompt and target language `<user_language>` to all 5 drafters.
+**Step 0 — Source Parity (mandatory before drafting):**
+1. Strip title, authors, affiliations, venue, self-citations, and publication cues from all 5 sources. Use the exact same neutral header (`# De-identified Source`) on every file — never label one file `Candidate Study`.
+2. Bring all 5 sources to comparable structure and information density (~7–10 KB of clean text each). Never feed a hand-polished summary outline for the candidate while feeding raw noisy `pdftotext` dumps for peer papers. Strip private workflow jargon (e.g., "virgin blind test") and neutralize asymmetric audit phrasing unless it is a standard domain protocol across the field (e.g., clinical/social-science RCT preregistration).
+3. **PDF Figure & Appendix Recovery (`results` mode):** Plain-text PDF extraction routinely drops plotted primary results (curves, bar charts) and appendix tables. Before drafting, check figures and appendices for any primary peer experiment missing from extracted text; record figure-level values/trends explicitly as `"Figure X / Appendix shows ... (figure-only, no exact table decimals)"` — never let dropped figures become false `"Not reported"` penalties.
 
-Target balanced density per card in `<user_language>`: **~140–180 words in English** or **~220 characters in Chinese** (equivalent information density in other languages).
+In `idea` mode, remove results sections, result figures/tables, and conclusion sentences stating outcomes. Send the exact same prompt and target language `<user_language>` to all 5 drafters.
 
-> Distill `<single de-identified source>` into a neutral research card in `<user_language>` (one concise sentence per field, total ~140–180 English words or ~220 Chinese characters).
+Target empirically validated anti-misread density in `<user_language>`: **~180–230 words in English** or **~280–350 characters in Chinese** for story (equivalent density in other languages). Avoid telegraphic slash-packed shorthand that causes numeric misreads.
+
+> Distill `<single de-identified source>` into a neutral research card in `<user_language>` (one clear, readable sentence per field, total ~180–230 English words or ~280–350 Chinese characters).
 > - `problem`: the research problem and why it matters.
 > - `gap`: the concrete conditions under which prior approaches fail.
 > - `insight`: the core assumption or framing shift introduced.
@@ -45,9 +51,14 @@ Target balanced density per card in `<user_language>`: **~140–180 words in Eng
 >
 > Write strictly from a pre-result perspective: omit experiments, planned evaluations, outcomes, identity/brand names, "first/novel" claims, named comparisons to other cards, module counts ("three modules"), and undecided placeholders ("use either X or Y", "TBD"). Preserve genuine technical distinctions without inventing reasoning absent from the source. Separately attach field-by-field source locators and any missing details outside the card body.
 
-In `results` mode, append this exact block to all drafters (output separately from the 5 story fields):
+In `results` mode, append this exact block to all drafters (output separately from the 5 story fields; target **~300–380 English words** or **~500–620 Chinese characters** total, keeping each of the 3 fields a single line with uniform inline tags):
 
-> Add three evidence fields (~100–130 English words or ~160 Chinese characters total) following `<discipline rubric from fields.md>`: `setup`, `results`, `limits`. Retain negative findings, failure conditions, and uncertainty under the same bar across all cards; write "Not reported in source" (in `<user_language>`) for missing items. Separate pre-specified primary outcomes from post-hoc variants; never substitute a cherry-picked best run for the primary result. Attach exact section/table/log locators separately.
+> Add three single-line evidence fields (~300–380 English words or ~500–620 Chinese characters total) following `<discipline rubric from fields.md>` using these exact 7 inline tags (translate tag labels into `<user_language>` uniformly across all cards):
+> - `setup`: `[Scope & Split] ... [Baselines & Metrics] ...`
+> - `results`: `[Primary Gain & Variance] ... [Core Ablation] ...`
+> - `limits`: `[Sharpest Gap & Falsification] ... [Resource Cost] ... [Unreported vs Figure-Only] ...`
+>
+> **Weakness-first rule:** Place losses or ties against the strongest simple/traditional/domain-specialized baselines, setting concessions (e.g., supervised vs label-free), and failure regimes FIRST inside `[Sharpest Gap & Falsification]` — never bury major losses inside `results`. Clearly distinguish truly unreported items from results presented only in figures or appendices (`figure-only`). Separate pre-specified primary outcomes from post-hoc variants. Attach exact section/table/figure/log locators separately.
 
 ---
 
@@ -65,7 +76,11 @@ Shuffle all drafts randomly with one-time IDs (`D1..D5`, or `D1..D(4+N)` for sha
 >
 > Return ONLY the edited cards and a separate anomaly note. Do not rank or judge quality.
 
-**Coordinator audit:** Re-check every edited card against private source locators. Verify story length balance and evidence length balance (`max <= 1.20 * min` non-whitespace characters, enforced by `jury.py`). Watch for subtle leakage: one card consistently longest/shortest, one card promising future evaluations, or one card claiming to subsume the rest.
+**Blind Red-Team Symmetry Gate (Strict tier, × 1 isolated worker after Blind Editor):** Send ONLY the edited shuffled `D1..D5` cards to one fresh, empty-dir, tool-free reviewer:
+
+> Inspect these five anonymized cards (`D1..D5`) strictly for fairness and symmetry — do NOT rank quality. Check four items across all five cards: (1) whether any card hides losses/ties against strong baselines outside `[Sharpest Gap & Falsification]`; (2) whether any card uses asymmetric audit/pipeline halo language; (3) whether any card falsely labels figure/appendix-presented results as unreported; (4) whether telegraphic slash compression risks numeric misreads. Return `PASS` or a concise per-card revision list only.
+
+**Coordinator numeric-fidelity audit:** Re-check every edited card against private source locators to verify zero numeric drift, dropped controls, or misattributed ablations. Verify story length balance and evidence length balance (`max <= 1.15 * min` non-whitespace characters, enforced by `jury.py`). Watch for subtle leakage: one card consistently longest/shortest, one card promising future evaluations, or one card claiming to subsume the rest.
 
 ---
 

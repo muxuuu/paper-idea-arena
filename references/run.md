@@ -63,7 +63,7 @@ Exit codes: `0` all PASS, `1` one or more `MANUAL_CHECK` (pass `--allow-manual` 
 Purely offline (zero network, zero model calls). `run/` must be a new directory (created `0o700`). In `results` mode, all three Phase-1 (`idea`) ballots must be locked before Phase-2 (`results`) packets unlock.
 
 ```bash
-# Validate deck, check leaks/hedging/length balance, and generate 3 derangement packets
+# Validate deck, check leaks/hedging/length balance (max <= 1.15x min), and generate 3 derangement packets
 python3 "$S/jury.py" prepare run deck.json
 
 # Optional: verify N candidate decks share identical conditions and verbatim 4 reference cards

@@ -29,7 +29,7 @@ Ask a single AI whether your research idea is good, and it will either flatter y
 </p>
 
 - **Verified peers across any discipline**: works for conferences and journals across CS/engineering, quantitative empirical studies, qualitative research, and theory. An optional stdlib verifier (`scripts/verify_refs.py`) checks URL reachability, bibliographic type, venue/year consistency, and retraction flags across OpenReview, Crossref, OpenAlex, and publisher meta tags — blocking 404s, preprints, datasets, workshops, and retracted articles, and flagging anti-bot pages for manual review.
-- **Anti-leakage & anti-recognition**: strips titles, brands, venues, planned-experiment hype, and undecided draft hedging ("use either X or Y", "TBD"); abstracts recognizable component checklists to the mechanism level and enforces length balance (`max <= 1.20x min`) in the user's language.
+- **Anti-leakage, source parity & anti-bias**: equalizes all 5 raw inputs (recovering peer PDF figures/appendices so dropped charts never become false "unreported" penalties, removing candidate halo labels, and putting sharpest baseline losses/ties first in `limits`), strips titles/brands/venues/hedging, checks symmetry via an isolated Blind Red-Team Gate, and enforces tight length balance (`max <= 1.15x min`) in an anti-misread card budget (~280–350 Chinese chars / ~180–230 English words for idea; ~500–620 Chinese chars / ~300–380 English words for evidence).
 
 ## When to use it
 
@@ -50,7 +50,8 @@ A run splits work by isolation and cost, defaulting to **Strict (`1+10`)** with 
 | **Coordinator** | 1 / 1 | Frontier | Commits undecided candidate framing, verifies 4 official publication URLs, holds `private.json`, writes final report |
 | **Scout** | 1 / 1 | Lightweight | Searches comparable peers using public problem descriptors only; never evaluates winners |
 | **Card Makers** | 5 / 0 | Lightweight (parallel) | Reads 1 stripped source each; zero tools, zero history, never on a shared board (Coordinator drafts in Light tier) |
-| **Blind Editor** | 1 / 1 | Frontier (**mandatory**) | Receives shuffled drafts without sources; unifies tone, mechanism abstraction, and length (`<= 1.2x`); never ranks |
+| **Blind Editor** | 1 / 1 | Frontier (**mandatory**) | Receives shuffled drafts without sources; unifies tone, mechanism abstraction, 7-slot evidence layout, and length (`<= 1.15x`); never ranks |
+| **Blind Red-Team Gate** | 1 / 0 | Frontier (Strict tier) | Audits edited `D1..D5` for symmetric weakness exposure, zero halo bias, and figure-vs-unreported fairness; never ranks |
 | **Blind Judges** | 3 / 3 | **3 distinct model families** (preferred) | Fresh isolated context per round, never on a shared board; ranks shuffled `A–E` packets and declares real isolation level |
 
 ### How cross-model blind judging works (zero config required)

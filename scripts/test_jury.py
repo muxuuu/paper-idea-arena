@@ -151,10 +151,18 @@ class JuryTest(unittest.TestCase):
             judge=dict(model='claude-opus-4', family='anthropic', via='claude-cli'),
         )
         # 'custom' family MUST NOT count as a 3rd model family!
+        # Explanatory "None. No specific paper..." with empty recognized_cards must NOT false-flag!
         jury.submit(
             r,
             3,
-            ballot(r, 3, 'idea', orders[2], recognition='None', recognized_cards=[]),
+            ballot(
+                r,
+                3,
+                'idea',
+                orders[2],
+                recognition='None. No specific published work was recognized from the cards.',
+                recognized_cards=[],
+            ),
             judge=dict(model='wrapper', family='custom', via='custom-cmd'),
         )
         out = jury.report(r)
@@ -231,6 +239,9 @@ class JuryTest(unittest.TestCase):
             'published in a top journal',
             'bioRxiv',
             'doi: 10.1234/xyz',
+            'Candidate Study',
+            'virgin blind test',
+            '处女盲测',
             'Brand4',
             'Secret 3',
             'VenueX',
@@ -255,17 +266,31 @@ class JuryTest(unittest.TestCase):
             with self.assertRaises(ValueError, msg=f'failed to reject leak: {leak}'):
                 jury.validate(d)
 
-        # Negative controls: domain-normal scientific phrases must NOT false-positive.
+        # Negative controls: domain-normal scientific phrases (incl. clinical preregistered RCT) must pass.
         must_allow = [
             'Social interventions reshape accepted norms across classrooms.',
             'Classical tests examine whether the rejected null hypothesis holds.',
             'Cross-modal decoding of EEG or MEG recordings under noise.',
+            'A preregistered randomized trial evaluates clinical interventions.',
         ]
         for phrase in must_allow:
             ok = sample()
             for c in ok['cards']:
                 c['text']['problem'] = phrase
             jury.validate(ok)
+
+        # Tightened 1.15x length cap: 1.17x imbalance must now fail, 1.10x must pass.
+        tight = sample()
+        base_len = len(''.join(tight['cards'][0]['text'].values()).replace(' ', ''))
+        tight['cards'][0]['text']['why'] += ' ' + ('x' * int(base_len * 0.18))
+        with self.assertRaisesRegex(ValueError, '1.15x'):
+            jury.validate(tight)
+
+        # Recognition exception guard: "None for A-D, except E looks like Paper X" must still flag!
+        self.assertFalse(jury._is_no_recognition('None for A-D, except E looks like Paper X', []))
+        self.assertTrue(jury._is_no_recognition('None. No specific work recognized.', []))
+        self.assertTrue(jury._is_no_recognition('无，未识别出具体论文。', []))
+        self.assertFalse(jury._is_no_recognition('无，但疑似对应某顶会论文', []))
 
     def test_shared_reference_check_strict_conditions(self):
         d1 = sample()

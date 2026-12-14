@@ -18,12 +18,13 @@ NON_FAMILIES = {'unknown', 'custom', 'unverified', ''}
 # Specific target/peer venue names are enforced dynamically from deck['venues'].
 LEAK = re.compile(
     r'https?://|\b(?:arxiv|biorxiv|medrxiv|chemrxiv|ssrn)\b|\bdoi\s*:\s*10\.|'
-    r'录用|中稿|拒稿|撤稿|预印本|投稿|我方|我们的|候选卡|本论文|本文|主会|'
+    r'录用|中稿|拒稿|撤稿|预印本|投稿|我方|我们的|候选卡|候选研究|处女盲测|本论文|本文|主会|'
     r'\b(?:accepted\s+(?:at|to|by|in|for\s+publication|paper|manuscript|submission)|'
     r'rejected\s+(?:from|by|at|paper|manuscript|submission)|desk[- ]?reject(?:ed)?|'
     r'withdrawn\s+(?:submission|paper|manuscript)|retracted\s+(?:article|paper)|'
     r'published\s+in|proceedings\s+of|preprint|spotlight|oral\s+presentation|'
-    r'our\s+(?:paper|method|work|approach|idea)|this\s+paper|candidate\s+card|main\s+track)\b',
+    r'our\s+(?:paper|method|work|approach|idea)|this\s+paper|candidate\s+(?:card|study)|'
+    r'virgin\s+blind(?:\s+test)?|main\s+track)\b',
     re.I,
 )
 PLAN = re.compile(
@@ -63,6 +64,16 @@ CUE = re.compile(
 )
 NONE_RECOGNITION = re.compile(
     r'^(?:无|未认出|没有|未识别|none|n/?a|no|nil|nothing|none\s+recognized)[.。!！\s]*$',
+    re.I,
+)
+NONE_RECOGNITION_PREFIX = re.compile(
+    r'^(?:none|no\s+(?:cards?|papers?|works?|identit(?:y|ies))\s+(?:were\s+)?recognized|'
+    r'无|未认出|未识别)(?:[\s.,;:—–\-。，；：]|$)',
+    re.I,
+)
+RECOGNITION_EXCEPTION = re.compile(
+    r'\b(?:but|however|except|suspect(?:ed)?|resembles?|looks?\s+like|possibly|likely)\b|'
+    r'但|除|疑似|可能对应|类似|接近|认出',
     re.I,
 )
 
@@ -182,8 +193,8 @@ def validate(deck):
         if fields == STORY:
             require(len(seen) == 5, 'duplicate stories')
         require(
-            max(sizes) <= 1.20 * min(sizes),
-            f'length imbalance, edit without adding facts: {sizes}',
+            max(sizes) <= 1.15 * min(sizes),
+            f'length imbalance (max > 1.15x min), edit without adding facts: {sizes}',
         )
 
 
@@ -465,6 +476,16 @@ def _panel_summary(votes):
     )
 
 
+def _is_no_recognition(rec, rc):
+    if rc:
+        return False
+    if NONE_RECOGNITION.match(rec):
+        return True
+    if NONE_RECOGNITION_PREFIX.match(rec) and not RECOGNITION_EXCEPTION.search(rec):
+        return True
+    return False
+
+
 def _recognition_summary(votes, orders, cards):
     flagged = []
     per_round_counts = []
@@ -476,7 +497,7 @@ def _recognition_summary(votes, orders, cards):
         for label in rc:
             idx = perm[LABELS.index(label)]
             card_hits[cards[idx]['title']] += 1
-        if rc or not NONE_RECOGNITION.match(rec):
+        if not _is_no_recognition(rec, rc):
             flagged.append(dict(round=n, recognized_cards=rc, note=rec))
     max_in_round = max(per_round_counts) if per_round_counts else 0
     return dict(
