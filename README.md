@@ -75,7 +75,15 @@ Cheapest Test : Run one minimal high-noise control; if gain < 1% over baseline, 
 
 ## Install & use
 
-This repository is a standard [Agent Skills](https://agentskills.io/specification) package compatible with **Codex, Claude Code, Antigravity, Cursor**, and any spec-compliant host. Clone or copy the folder named `paper-idea-arena` into your host's skills directory:
+This repository is a standard [Agent Skills](https://agentskills.io/specification) package compatible with **Codex, Claude Code, Antigravity, Cursor**, and any spec-compliant host.
+
+**One-command install via [skills.sh](https://skills.sh/) (recommended):**
+
+```bash
+npx skills add muxuuu/paper-idea-arena
+```
+
+**Or clone manually into your host's skills directory:**
 
 ```bash
 # Codex CLI (or project-local .agents/skills/)

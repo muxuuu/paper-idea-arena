@@ -75,7 +75,15 @@
 
 ## 怎么装、怎么用
 
-本仓库是标准的 [Agent Skills](https://agentskills.io/specification) 目录，兼容 **Codex、Claude Code、Antigravity、Cursor** 等所有支持该规范的工具。克隆或复制 `paper-idea-arena` 文件夹到对应 skills 目录即可：
+本仓库是标准的 [Agent Skills](https://agentskills.io/specification) 目录，兼容 **Codex、Claude Code、Antigravity、Cursor** 等所有支持该规范的工具。
+
+**一行命令安装（推荐，支持 [skills.sh](https://skills.sh/) 生态）：**
+
+```bash
+npx skills add muxuuu/paper-idea-arena
+```
+
+**或手动克隆到对应宿主的 skills 目录：**
 
 ```bash
 # Codex CLI（或放项目内 .agents/skills/）
