@@ -8,7 +8,7 @@ Requires **Python 3.8+ (standard library only, zero external packages)**. Run co
   - `mode`: `"idea"` or `"results"`
   - `venue_type`: `"conference"` (default, main track) or `"journal"` (peer-reviewed article)
   - `venues`: non-empty list of in-scope venue names (dynamically banned from card text)
-  - `workflow_tier` *(optional)*: `"strict"` (default, 1+10) or `"light"` (1+5)
+  - `workflow_tier` *(optional)*: `"strict"` (default, 1+11) or `"light"` (1+5)
   - `extra_banned` *(optional)*: additional sensitive terms (e.g., author surnames, proprietary dataset codes) to ban from cards
   - `cards`: array of exactly **1 `candidate`** + **4 `reference`** objects (any order)
 - Required fields on every card:

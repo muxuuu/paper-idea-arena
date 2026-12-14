@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="868" viewBox="0 0 920 868" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#1f2937" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc">
-  <title id="title">How it works — 1 coordinator + 10 isolated sub-agents</title>
-  <desc id="desc">Suggested tiers: lightweight fast models for the scout and optional parallel card makers, frontier models for the coordinator, blind editor, and cross-model blind judges (preferring three distinct model families when available). The scout finds four peers and the coordinator verifies official publication pages. Five makers and a blind editor prepare comparable cards. Three isolated judges vote in two stages. The local tally shows a tied second place becoming sole second with a smaller spread.</desc>
+  <title id="title">How it works — 1 coordinator + 11 isolated sub-agents</title>
+  <desc id="desc">Suggested tiers: lightweight fast models (e.g., Hydrogen / Sol / Sonnet) for the scout and optional parallel card makers, frontier models (e.g., Astra / Opus / Neon) for the coordinator, blind editor, blind red-team gate, and cross-model blind judges (preferring three distinct model families when available). The scout finds four peers and the coordinator verifies official publication pages. Five makers, a blind editor, and a blind red-team gate prepare comparable cards. Three isolated judges vote in two stages. The local tally shows a tied second place becoming sole second with a smaller spread.</desc>
   <defs>
     <g id="coordinator">
       <path d="M-44 60 Q-42 26 -11 24 H11 Q42 26 44 60 Q45 68 35 68 H-35 Q-45 68 -44 60Z" fill="#e07a5f" stroke="#1f2937" stroke-width="2"/>
@@ -207,7 +207,7 @@
   </defs>
   <rect x="1" y="1" width="918" height="866" rx="18" fill="#fbfaf7" stroke="#dfd9ce" stroke-width="1.5"/>
   <g id="key">
-    <text x="460" y="30" font-size="19" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="0.42">HOW IT WORKS — 1 COORDINATOR + 10 ISOLATED SUB-AGENTS</text>
+    <text x="460" y="30" font-size="19" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="0.42">HOW IT WORKS — 1 COORDINATOR + 11 ISOLATED SUB-AGENTS</text>
     <path d="M60 18 l3.75 5 -3.75 5 -3.75 -5Z" fill="#e9a84c"/>
     <circle cx="51" cy="23" r="1.5" fill="#e9a84c"/>
     <circle cx="69" cy="23" r="1.5" fill="#e9a84c"/>
@@ -217,12 +217,12 @@
     <rect x="16" y="41" width="414" height="32" rx="16" fill="#edf7f5" stroke="#b8dfd7" stroke-width="1"/>
     <circle cx="33" cy="57" r="5" fill="#2a9d8f"/>
     <circle cx="46" cy="57" r="5" fill="#d98a2b"/>
-    <text x="239.0" y="61.5" font-size="12.4" font-weight="500" fill="#155e55" text-anchor="middle">Lightweight · Fast / Low-Cost Tier (Scout · Makers)</text>
+    <text x="240.0" y="61.5" font-size="11.4" font-weight="550" fill="#155e55" text-anchor="middle">Lightweight · e.g. Hydrogen / Sol / Sonnet (Scout · Makers)</text>
     <rect x="442" y="41" width="460" height="32" rx="16" fill="#fef3ef" stroke="#efd0c4" stroke-width="1"/>
     <circle cx="459" cy="57" r="5" fill="#e07a5f"/>
     <circle cx="472" cy="57" r="5" fill="#6d597a"/>
     <circle cx="485" cy="57" r="5" fill="#2f7d57"/>
-    <text x="694.5" y="61.5" font-size="12.4" font-weight="500" fill="#853f30" text-anchor="middle">Frontier · Cross-Model Preferred (Coord · Editor · Judges)</text>
+    <text x="696.0" y="61.5" font-size="11.2" font-weight="550" fill="#853f30" text-anchor="middle">Frontier · e.g. Astra / Opus / Neon (Coord · Editor · Gate · Judges)</text>
   </g>
   <g id="scout-and-verify">
     <rect x="19" y="87" width="431" height="263" rx="13" fill="#e8e2d7"/>
@@ -270,7 +270,7 @@
     <text x="402" y="204" font-size="10.8" font-weight="700" fill="#3d5a80" text-anchor="middle">Paper 4</text>
     <path d="M385 212h33 m-33 5h33 m-33 5h20" fill="none" stroke="#8ca6c1" stroke-width="1.8"/>
     <rect x="32" y="254" width="186" height="22" rx="11.0" fill="#edf7f5"/>
-    <text x="125.0" y="269.0" font-size="11.6" font-weight="600" fill="#17695d" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Fast / Low-Cost Tier</text>
+    <text x="125.0" y="269.0" font-size="11.1" font-weight="600" fill="#17695d" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
     <rect x="241" y="252" width="188" height="25" rx="6" fill="#fdf1f1" stroke="#e3b5b5" stroke-width="1"/>
     <circle cx="258" cy="264.5" r="8.6" fill="#fdf1f1" stroke="#c94a4a" stroke-width="1.5"/>
     <g transform="translate(258 264.5) scale(0.86)">
@@ -285,14 +285,14 @@
       <path d="M-5 0 L-1 4 L5 -4" fill="none" stroke="#ffffff" stroke-width="2.3"/>
     </g>
     <rect x="248" y="300" width="176" height="24" rx="12.0" fill="#fef3ef"/>
-    <text x="336.0" y="316.0" font-size="11" font-weight="500" fill="#99452f" text-anchor="middle">verify_refs + Frontier</text>
+    <text x="336.0" y="316.0" font-size="10.2" font-weight="600" fill="#99452f" text-anchor="middle">verify_refs + Astra/Opus/Neon</text>
   </g>
   <g id="prepare-cards">
     <rect x="464" y="87" width="441" height="263" rx="13" fill="#e8e2d7"/>
     <rect x="461" y="84" width="441" height="263" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
-    <text x="477" y="112" font-size="15.6" font-weight="750" fill="#1f2937" text-anchor="start">2. Card Makers &amp; Blind Editor</text>
-    <rect x="750" y="94" width="137" height="25" rx="12.5" fill="#fdf6ea" stroke="#e8cfaa" stroke-width="1"/>
-    <text x="818.5" y="111" font-size="11.05" font-weight="650" fill="#924f13" text-anchor="middle">5 Makers → 1 Editor</text>
+    <text x="477" y="112" font-size="15.2" font-weight="750" fill="#1f2937" text-anchor="start">2. Makers, Editor &amp; Red-Team</text>
+    <rect x="722" y="94" width="166" height="25" rx="12.5" fill="#fdf6ea" stroke="#e8cfaa" stroke-width="1"/>
+    <text x="805.0" y="110.5" font-size="10.6" font-weight="650" fill="#924f13" text-anchor="middle">5 Makers → Editor → Gate</text>
     <ellipse cx="501" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
     <use xlink:href="#maker-1" transform="translate(501 153) scale(0.395)"/>
     <ellipse cx="546" cy="180" rx="18" ry="3" fill="#e8e2d7"/>
@@ -305,7 +305,7 @@
     <use xlink:href="#maker-5" transform="translate(681 153) scale(0.395)"/>
     <text x="591" y="200" font-size="12.3" font-weight="600" fill="#4b5563" text-anchor="middle">isolated · no history</text>
     <rect x="498" y="208" width="186" height="22" rx="11.0" fill="#fdf6ea"/>
-    <text x="591.0" y="223.0" font-size="11.6" font-weight="600" fill="#924f13" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Fast / Low-Cost Tier</text>
+    <text x="591.0" y="223.0" font-size="11.1" font-weight="600" fill="#924f13" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Hydrogen / Sol / Sonnet</text>
     <rect x="480" y="243" width="227" height="88" rx="9" fill="#e8e2d7"/>
     <rect x="477" y="240" width="227" height="88" rx="9" fill="#fdf6ea" stroke="#e5c393" stroke-width="1"/>
     <text x="590" y="264" font-size="14.1" font-weight="750" fill="#95510f" text-anchor="middle">1 source each:</text>
@@ -324,11 +324,11 @@
     <g transform="translate(845 141) scale(0.55)">
       <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z" fill="#6d597a"/>
     </g>
-    <text x="804" y="210" font-size="11.9" font-weight="550" fill="#6d597a" text-anchor="middle">Match tone and length</text>
-    <text x="804" y="228" font-size="11.9" font-weight="550" fill="#6d597a" text-anchor="middle">Strip brands and venues</text>
+    <text x="804" y="210" font-size="11.6" font-weight="550" fill="#6d597a" text-anchor="middle">Match tone · strip venues</text>
+    <text x="804" y="228" font-size="11.6" font-weight="550" fill="#6d597a" text-anchor="middle">Blind Red-Team Gate audit</text>
     <text x="804" y="246" font-size="11.9" font-weight="700" fill="#6d597a" text-anchor="middle">max &lt;= 1.15x min</text>
-    <rect x="726" y="254" width="156" height="22" rx="11.0" fill="#f5f1f7"/>
-    <text x="804.0" y="269.0" font-size="11.6" font-weight="600" fill="#6d597a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Frontier (Isolated)</text>
+    <rect x="718" y="254" width="172" height="22" rx="11.0" fill="#f5f1f7"/>
+    <text x="804.0" y="269.0" font-size="11.1" font-weight="600" fill="#6d597a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Astra / Opus / Neon</text>
     <rect x="724" y="291" width="28" height="41" rx="5" fill="#e8e2d7"/>
     <rect x="721" y="288" width="28" height="41" rx="5" fill="#fffbef" stroke="#1f2937" stroke-width="1.3"/>
     <text x="735" y="308" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A</text>
@@ -354,8 +354,8 @@
     <rect x="19" y="364" width="886" height="280" rx="13" fill="#e8e2d7"/>
     <rect x="16" y="361" width="886" height="280" rx="13" fill="#ffffff" stroke="#d6cfc2" stroke-width="1"/>
     <text x="33" y="387" font-size="18" font-weight="750" fill="#1f2937" text-anchor="start">3. Three Blind Judges × Two Stages</text>
-    <rect x="424" y="369" width="215" height="22" rx="11.0" fill="#edf7f1"/>
-    <text x="531.5" y="384.0" font-size="11.6" font-weight="600" fill="#2f7d57" text-anchor="middle">Cross-Model (3 Families)</text>
+    <rect x="404" y="369" width="235" height="22" rx="11.0" fill="#edf7f1"/>
+    <text x="521.5" y="384.0" font-size="11.0" font-weight="600" fill="#2f7d57" text-anchor="middle">Cross-Model · e.g. Astra / Opus / Neon</text>
     <rect x="649" y="369" width="237" height="22" rx="11" fill="#fef3ef"/>
     <text x="767" y="384" font-size="11.8" font-weight="650" fill="#a4482c" text-anchor="middle">Private key · Your idea is card 3</text>
     <g transform="translate(50 421) scale(0.8)">
@@ -382,8 +382,8 @@
       <rect x="239" y="399" width="646" height="62" rx="11" fill="#fcfefd"/>
       <rect x="239" y="399" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
       <use xlink:href="#owl-1" transform="translate(276 425) scale(0.47)"/>
-      <text x="372" y="427" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 1</text>
-      <text x="372" y="445" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <text x="374" y="426" font-size="13.2" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 1 · Astra</text>
+      <text x="374" y="444" font-size="10.4" font-weight="500" fill="#4b5563" text-anchor="middle">OpenAI · Read-Only</text>
       <path d="M448 410v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
       <text x="455" y="424" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
       <text x="455" y="445" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C &gt; A &gt; E &gt; B &gt; D</text>
@@ -427,8 +427,8 @@
       <rect x="239" y="467" width="646" height="62" rx="11" fill="#f8fcfa"/>
       <rect x="239" y="467" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
       <use xlink:href="#owl-2" transform="translate(276 493) scale(0.47)"/>
-      <text x="372" y="495" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 2</text>
-      <text x="372" y="513" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <text x="374" y="494" font-size="13.2" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 2 · Opus</text>
+      <text x="374" y="512" font-size="10.4" font-weight="500" fill="#4b5563" text-anchor="middle">Claude · Tools Off</text>
       <path d="M448 478v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
       <text x="455" y="492" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
       <text x="455" y="513" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C &gt; A &gt; D &gt; B &gt; E</text>
@@ -472,8 +472,8 @@
       <rect x="239" y="535" width="646" height="62" rx="11" fill="#fcfefd"/>
       <rect x="239" y="535" width="646" height="62" rx="11" fill="none" stroke="#9ec3ad" stroke-width="1.3" stroke-dasharray="5 4"/>
       <use xlink:href="#owl-3" transform="translate(276 561) scale(0.47)"/>
-      <text x="372" y="563" font-size="14" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 3</text>
-      <text x="372" y="581" font-size="10.7" font-weight="500" fill="#4b5563" text-anchor="middle">Zero-Context · No Tools</text>
+      <text x="374" y="562" font-size="13.2" font-weight="750" fill="#2f7d57" text-anchor="middle">Judge 3 · Neon</text>
+      <text x="374" y="580" font-size="10.4" font-weight="500" fill="#4b5563" text-anchor="middle">Gemini · Isolated Dir</text>
       <path d="M448 546v40" fill="none" stroke="#cfdfd4" stroke-width="1.3"/>
       <text x="455" y="560" font-size="11.65" font-weight="700" fill="#4b5563" text-anchor="start">Phase 1: Idea Only</text>
       <text x="455" y="581" font-size="12" font-weight="700" fill="#1f2937" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">A &gt; B &gt; C &gt; D &gt; E</text>
@@ -499,7 +499,7 @@
     </g>
     <text x="123" y="590" font-size="12" font-weight="600" fill="#4b5563" text-anchor="middle">3 distinct slots per card</text>
     <rect x="32" y="606" width="854" height="25" rx="8" fill="#edf7f1"/>
-    <text x="459" y="623" font-size="12.5" font-weight="600" fill="#2f7d57" text-anchor="middle">No shared chat · No web or file tools · Order shuffled per round · Ticket-locked votes</text>
+    <text x="459" y="623" font-size="12.3" font-weight="600" fill="#2f7d57" text-anchor="middle">No shared chat · Isolated empty dirs (per-CLI sandbox) · Shuffled per round · Ticket-locked votes</text>
   </g>
   <g id="local-report">
     <rect x="19" y="658" width="886" height="195" rx="13" fill="#e8e2d7"/>

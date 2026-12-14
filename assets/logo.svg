@@ -185,7 +185,7 @@
   <text x="400" y="85" font-size="35" font-weight="800" fill="#1f2937" text-anchor="middle" letter-spacing="1.05">PAPER IDEA ARENA</text>
   <text x="400" y="109" font-size="16.1" font-weight="500" fill="#4b5563" text-anchor="middle">5-Card Blind Ranking for Research Ideas</text>
   <rect x="191" y="122" width="143" height="26" rx="13" fill="#edf7f5" stroke="#2a9d8f" stroke-width="1.1"/>
-  <text x="262.5" y="139" font-size="12.3" font-weight="700" fill="#196b61" text-anchor="middle">1+10 Multi-Agent</text>
+  <text x="262.5" y="139" font-size="12.3" font-weight="700" fill="#196b61" text-anchor="middle">1+11 Multi-Agent</text>
   <rect x="343" y="122" width="128" height="26" rx="13" fill="#edf7f1" stroke="#2f7d57" stroke-width="1.1"/>
   <text x="407.0" y="139" font-size="11.8" font-weight="700" fill="#2f7d57" text-anchor="middle">Cross-Model Jury</text>
   <rect x="480" y="122" width="129" height="26" rx="13" fill="#f5f1f7" stroke="#6d597a" stroke-width="1.1"/>

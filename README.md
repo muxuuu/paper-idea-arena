@@ -43,7 +43,7 @@ Ask a single AI whether your research idea is good, and it will either flatter y
 
 ## Cross-model judging & workflow
 
-A run splits work by isolation and cost, defaulting to **Strict (`1+10`)** with an optional **Light (`1+5`)** tier when host concurrency is limited or screening 3+ ideas:
+A run splits work by isolation and cost, defaulting to **Strict (`1+11`)** with an optional **Light (`1+5`)** tier when host concurrency is limited or screening 3+ ideas:
 
 | Role | Strict / Light | Suggested Tier | Responsibility & Isolation |
 |---|---:|---|---|
