@@ -3,43 +3,83 @@ name: paper-idea-arena
 description: Blind-rank a research idea against four verified peer-reviewed conference or journal papers using isolated, cross-model judges. Use when evaluating whether an idea is strong or worth pursuing, comparing two or more candidate directions, or testing whether empirical/analytical evidence strengthens a framing ("evaluate this idea", "is this worth doing", "which idea is stronger", "blind rank", "帮我评价这个 Idea", "值得立项吗", "五卡盲评"). Not for prior-art scoop checks, idea generation, or full-paper peer review.
 ---
 
-# Paper Idea Arena · 5-Card Blind Ranking
+# Paper Idea Arena · Sealed Agent-Native 5-Card Blind Ranking
 
-Answer one question: **among four comparable published peers, where does this idea rank, why does it win or lose, and what cheapest test could falsify it?** Supports research investment decisions; never sets an acceptance threshold or estimates acceptance odds.
+Answer one question honestly: **among four comparable peer-reviewed papers, where does this idea rank, why does it win or lose, and what cheapest test could falsify it?** Supports research investment decisions; never sets an acceptance threshold or estimates acceptance odds. Always output cards and the final report in the **user's language**.
 
-Always write anonymized cards and the final report in the **user's language**.
+## Architecture: Physical Isolation via One Sealed Command
 
-## Scope & Comparability
+Never let the Coordinator (who developed the candidate) summarize the 4 peer papers, edit intermediate cards, invent custom rubrics, or hand-carry ballots across CLI steps. Hand **one minimal `spec.json`** directly to [arena.py](scripts/arena.py), which auto-detects locally installed Agent CLIs (`codex`, `claude`, `gemini`, `agy`) — or accepts your own `--reader`, `--equalizer`, `--judges` (including `cmd@<family>/<model>:<command>`) — and executes all 3 stages inside isolated sandboxes:
 
-1. Lock the target venue type (`conference` main track or `journal` peer-reviewed article), comparable venue scope, research design rubric from [fields.md](references/fields.md), mode (`idea` vs `results`), and workflow tier (`strict` default vs `light` optional). Ask at most one question at a time if a key input is missing.
-2. Select `idea` mode when only a concept exists, or when the user explicitly requests idea-only ranking. Select `results` mode only when traceable empirical measurements, qualitative findings, or completed proofs exist — never for planned experiments or unverified numbers.
-3. Require comparable research questions and evidence standards across all five cards. Pass the exact same discipline rubric from [fields.md](references/fields.md) to all drafters and judges. Do not mix incompatible genres solely because they share a venue; report a gap if no comparable peer set exists.
+```bash
+S=<path-to-this-skill>/scripts
+python3 "$S/arena.py" detect
+python3 "$S/arena.py" run spec.json -o work/paper-idea-arena/<run-name> [--reader SPEC] [--equalizer SPEC] [--judges S1,S2,S3] [--verify-refs] [--resume]
+```
 
-## Coordinator Workflow
+| Stage | Default Resolution | Sandbox Boundary | Responsibility |
+|---|---|---|---|
+| **1. Raw-Paper Readers** | 5× auto-detected CLI or `--reader` *(max 3 concurrent)* | `agy`: 1 locked room per source (`read_file(<room>/*)` only + `stream-json` audit); other CLIs: stripped source inlined in zero-tool prompt | Read each raw paper (`.md`/`.txt`, or `.pdf` with `agy`) directly after mechanical header/URL/venue/outcome stripping — zero Coordinator peer rewriting |
+| **2. Equalizer & Comparability Gate** | 1× auto-detected CLI or `--equalizer` | Empty room, zero tools (adapter-specific flags + stream audit for `codex`/`agy`) | Receives internal random `C1..C5`; **halts at 0 judge calls** if any card violates shared core constraints (strawman peer), hedges (`TBD`/`either X or Y`), or foils/subsumes peers; otherwise balances length `<= 1.15x` and de-identifies |
+| **3. 3 Blind Judges** | 3 distinct detected families or `--judges` *(e.g. `codex,claude,gemini` or `cmd@fam/mod:...`)* | Empty room, zero tools (`claude --tools ""`, `codex` flags + JSONL audit, `agy` deny-all + `stream-json` audit, `gemini --approval-mode plan`, `cmd` custom boundary) | 3-round derangement shuffle (`A..E`), exact [fields.md](references/fields.md) 4-choice rubric; in `results` mode locks all 3 Phase-1 (`idea`) votes before unlocking stateless Phase-2 (`results`) packets |
 
-1. **Commit the candidate framing.** If the user's idea contains undecided placeholders or multi-option hedging (e.g., "use either X or Y", "TBD"), resolve it into one concrete mechanism with the user before drafting. Undecided phrasing immediately exposes the candidate card during blind judging.
-2. **Scout & verify four comparable peers.** Dispatch one read-only scout using [dispatch.md](references/dispatch.md) with public problem descriptors only (never share unpublished solutions or private data). Prioritize same task, bottleneck, information constraints, and contribution type, breaking ties toward recent work (prefer the latest 3 editions/years; widen only within the same venue scope). Run [verify_refs.py](scripts/verify_refs.py) and/or inspect official publication/decision pages directly whenever `MANUAL_CHECK` occurs to confirm official publication status, venue, year, article type, and non-retraction. Reject preprints, datasets, workshops/non-main tracks (for conference main scope), rejected/withdrawn/bare submissions, retracted articles, and duplicate versions of the same work. Fix the 4 closest verified peers before drafting — never cherry-pick opponents by expected difficulty. Report a gap if fewer than 4 qualify.
-3. **Prepare equalized sources, draft, blind-edit & symmetry-audit five cards.** Follow [dispatch.md](references/dispatch.md) for source parity and isolation rules:
-   - **Source parity (Step 0 — prevents self-favoritism):** Bring all 5 de-identified sources to comparable structure and density using the exact same neutral header (`# De-identified Source`, never `# Candidate Study`). Never feed a pre-polished summary outline for the candidate while feeding noisy raw `pdftotext` dumps for peer papers. Strip private workflow jargon (e.g., "virgin blind test") and neutralize asymmetric audit phrasing. When any peer paper's primary results appear in PDF figures or appendices rather than main-text tables, inspect those figures/appendices directly before drafting and mark them as figure/appendix-presented — never label dropped figure results as "Not reported".
-   - **Strict tier (default):** 5 isolated, tool-free Card Makers (one equalized source each) → 1 isolated Blind Editor → 1 lightweight isolated Blind Red-Team Symmetry Check (verifies symmetric weakness exposure, zero halo bias, and all 7 inline evidence slots filled in `results` mode).
-   - **Light tier (optional, 1+5):** when host concurrency is limited, screening 3+ ideas, or requested for speed, the coordinator drafts from equalized sources → **1 isolated Blind Editor (mandatory)** to remove coordinator bias and normalize tone, density, and length. Always record `workflow_tier` in `deck.json` and disclose it in the report.
-   - **Hard isolation rule:** Never place Card Makers, the Blind Editor, the Blind Red-Team Checker, or Blind Judges in a shared-board / group-chat swarm or inside a workspace that auto-injects project `AGENTS.md`/`CLAUDE.md` rules. If a host cannot spawn any isolated subagents at all, export the shuffled anonymous drafts (`D1..D5`) for blind editing in a fresh manual chat before building blind packets (or stop and report the capability gap).
-   - Audit edited cards against private source locators to verify numeric fidelity (zero misreads or transcription drift), mechanism-level abstraction, and tight length balance (`max <= 1.15 * min`). Keep `private.json`, source mappings, and raw ballots strictly coordinator-only.
-4. **Build blind packets & run three isolated judges (prefer cross-model).** Prepare `run/` via [run.md](references/run.md) (`scripts/jury.py prepare`). Choose the strongest available judge panel:
-   - **Preferred (Cross-Model):** Run `scripts/judge_bridge.py detect`. If 2–3 known distinct model families are installed (e.g., `codex`, `claude`, `gemini`) or the user supplies explicit-family custom hooks (`cmd@<family>/<model>:...`), confirm external CLI usage and run `scripts/judge_bridge.py run`. Disclose each judge's actual `isolation` level honestly (do not claim hard tool-disabling for CLIs that rely on read-only sandboxing or prompt/workdir isolation).
-   - **Fallback A (Host Subagents):** If the host provides isolated, tool-free subagents across multiple models, assign distinct families; otherwise run 3 shuffled rounds on the active frontier model and disclose single-model limits.
-   - **Fallback B (Manual Export):** If no isolated judges are available, export the 3 ready-to-paste prompts with `scripts/jury.py prompt` and stop without self-judging.
-   - In `results` mode, **lock all three Phase-1 (`idea`) ballots first** before Phase-2 (`results`) packets unlock, and send Phase 2 to the **exact same judge model/family per round** (verified before dispatch; stateless Phase-2 handoff via `jury.py prompt ... results --stateless` strips Phase-1 recognition notes so named papers do not anchor Phase 2). Pass `--model`, `--family`, `--via`, `--isolation` to `jury.py vote`.
-5. **Unblind, tally & deliver.** Store run artifacts under `work/paper-idea-arena/<run-name>/` (add `work/paper-idea-arena/` to your project `.gitignore`, and never ship run directories when sharing the skill). Unblind only after all valid ballots are locked (`jury.py report`), then deliver in the exact report order below.
+**Hard rules:** Never run Readers, Equalizer, or Judges on a shared message board / group chat or inside a project directory. Never pass `--ignore-comparability` for formal ranking. Keep `work/paper-idea-arena/` in `.gitignore`.
 
-## Comparing Multiple Own Ideas (2+ Candidates)
+## Coordinator Workflow (Only 3 Steps)
 
-- **Shared-problem candidates:** Find 4 verified peers comparable to all candidates. Draft all `4 + N` cards, run one Blind Editor over all `4 + N` drafts, assemble N separate 5-card decks with identical mode/venue scope/tier and verbatim identical reference cards (verify via `jury.py shared-check`), and run separate 3-judge panels using the **same model panel and discipline rubric** per run directory. Report ranks and per-peer head-to-head records side by side as an indirect comparison.
-- **Different-subfield candidates:** Run independent 5-card arenas with each candidate's own 4 closest peers, and explicitly warn at the top that ranks across different reference sets are not directly comparable.
+1. **Commit the candidate & pick 4 verified comparable peers.**
+   - Resolve undecided hedging (`TBD`, `use either X or Y`) into one concrete mechanism first.
+   - Dispatch one read-only Scout with **public problem + hard constraints only** (never leak unpublished methods). Strongly prefer **current-year newly accepted main-track papers** in the same modality and problem constraints (empirically drives recognition from 3/3 on older classics down to 0/3).
+   - Reject preprints, workshops/non-main tracks, retracted articles, and constraint-disqualified peers (e.g., source-replay papers inside a source-free set). Run `python3 "$S/verify_refs.py"` (or pass `--verify-refs` to `arena.py`) and manually confirm any `MANUAL_CHECK` URLs.
+   - For `results` mode, have an **independent read-only verifier** (never the dev Coordinator) write the candidate source from raw logs/tables and pass a `VERDICT: PASS` audit log in `candidate_audit`. Mark re-runs against previously seen peers as `"evaluation_role": "dev_retest"`; use unseen recent peers for `"fresh_confirm"`.
+2. **Write `spec.json` and invoke `arena.py run`.**
+   - Pass the 4 **raw peer paper paths** (e.g., extracted `paper.md`, `pdftotext` `.txt`, or `.pdf` in `results` mode) — never hand-written peer summaries.
+   - Choose `design` strictly from the 4 rows in [fields.md](references/fields.md) (`Computational & Engineering Experiments` | `Quantitative Empirical` | `Qualitative & Interpretive` | `Theoretical & Formal`). Custom suffixes are rejected in code.
+   - If Stage 2 returns `BLOCKED_INCOMPATIBLE`, replace the flagged peer and re-run. If a judge times out, re-run with `--resume` (skips completed stages and locked ballots).
+   - When upgrading an earlier `idea` run to `results`, pass `--locked-story <prior_run/private.json>` so Phase-1 stories stay frozen verbatim.
+3. **Unblind & deliver in Rank-First Report Format.**
+   - **Headline:** Rank (`place/5`), round ranks, mean, panel diversity & isolation (e.g. `full-cross-model` / `partial-cross-model` / `single-model` / `undisclosed` + actual per-CLI isolation level), Kendall's W, and recognition warning banner if `elimination_risk` is true (`>=3` cards in one round or `>=2` rounds flagged). In `results` mode, lead with `+Evidence`, then `Idea-only`. Keep contaminated ballots intact.
+   - **Decisive Margins & Evidence Shift:** Cite anonymized card points and original ballots; separate idea merit, evidence maturity, and mechanism support; list flipped head-to-head pairs.
+   - **Strongest Objection & Cheapest Falsification Test:** Classify disagreements (fact vs assumption vs preference) and prescribe one cheapest experiment whose result would change the investment decision.
+   - **Verified Peers & Limitations:** List all 4 peers with official proof URLs, years, comparability notes, and honest limits (`idea` mode favors unimplemented pitches; 4 peers are a selective anchor).
 
-## Rank-First Report Format
+## `spec.json` Contract & Offline Utilities
 
-1. **Headline:** First line states rank, round ranks, mean rank, **panel diversity & isolation** (`Full cross-model` / `Partial cross-model` / `Single-model × 3` + isolation level), and tier (`strict` / `light`). In `results` mode, lead with `+Evidence`, then `Idea-only`. Break no ties arbitrarily (competition ranking: equal means tie, next rank skips). Show the 5-card summary table (place, rounds, per-round labels, mean, spread, candidate head-to-head wins, recognition), Kendall's W agreement, and an immediate warning banner if `elimination_risk` is true (`>=3` cards recognized in any single round OR `>=2` rounds flagged recognition), evidence is asymmetric, or judge spread is high. Keep contaminated ballots intact rather than cherry-picking.
-2. **Decisive Margins & Evidence Shift:** Explain why the candidate beat or lost to adjacent papers, citing anonymized card points and original ballots. In `results` mode, separate idea strength, evidence maturity, and mechanism support, noting which head-to-head pairs flipped (or stating clearly if none flipped). Never subtract raw scores across incompatible benchmarks or protocols.
-3. **Strongest Objection & Cheapest Falsification Test:** State the toughest objection and classify disagreements (fact vs assumption vs preference), separating verified facts from unknowns. Prescribe one lowest-cost test whose outcome would change the investment decision, specifying what result falsifies the core assumption.
-4. **Verified Peers & Limitations:** List all 4 peer papers with official proof URLs, publication year, verification status, comparability rationale, and notable exclusions. Close with honest limits: 4 neighbors are a selective anchor; single-model panels only test order/repeat stability; even cross-model unanimity can share blind spots; cards never replace prior-art checks, experimental verification, or peer review.
+```json
+{
+  "mode": "idea",
+  "design": "Computational & Engineering Experiments",
+  "language": "Chinese",
+  "venue_type": "conference",
+  "evaluation_role": "fresh_confirm",
+  "venues": ["ICML", "NeurIPS", "KDD", "CVPR"],
+  "extra_banned": ["OptionalModelOrDatasetCodes"],
+  "agents": {
+    "reader": "claude",
+    "equalizer": "codex",
+    "judges": ["codex", "claude", "gemini"]
+  },
+  "candidate": {
+    "title": "Candidate Internal Title",
+    "aliases": ["CandName"],
+    "source": "/abs/path/to/candidate_source.md"
+  },
+  "peers": [
+    {
+      "title": "Exact Published Paper Title",
+      "aliases": ["MethodAcronym"],
+      "venue": "ICML",
+      "year": 2026,
+      "proof": "https://official.proceedings.url/...",
+      "match": "Same modality & constraint rationale",
+      "source": "/abs/path/to/raw_paper.md"
+    }
+  ]
+}
+```
+
+- `"agents"` is optional (precedence: CLI flags `--reader`/`--equalizer`/`--judges` > `spec.agents` > `PATH` auto-detect). Each spec accepts `claude[:<model>]`, `codex[:<model>]`, `gemini[:<model>]`, `agy[:<model>]`, or `cmd[@<family>[/<model>]]:<command>`.
+- Direct `.pdf` reading requires an `agy` reader; with other CLIs, pass `.md`/`.txt` (e.g., via `pdftotext`).
+- In `results` + `fresh_confirm`, include `"candidate_audit": {"verdict": "PASS", "source_author": "independent-verifier", "audit_logs": ["outputs/AUDIT.log"]}` (every log must end in standalone `VERDICT: PASS`; `FAIL` blocks entry).
+- **Offline jury utilities (`$S/jury.py`)**: `report <run>` (unblind & replay `tally.json`), `shared-check <deckA> <deckB>` (verify shared-reference multi-candidate decks), and `prepare`/`prompt`/`vote` for manual fallback when local Agent CLIs are unavailable.
+- **Standalone ref verifier (`$S/verify_refs.py`)**: `python3 "$S/verify_refs.py" --url <URL> --title <T> --venue <V> --year <Y>` (exit `0` PASS, `1` `MANUAL_CHECK`, `2` hard FAIL).

@@ -5,7 +5,7 @@
 <br>
 
 [![Quick Start](https://img.shields.io/badge/Quick_Start-2_Steps-3D5A80?style=flat-square)](#install--use)
-[![Cross-Model Jury](https://img.shields.io/badge/Blind_Jury-Cross--Model_3_Families-2A9D8F?style=flat-square)](#cross-model-judging--workflow)
+[![Cross-Model Jury](https://img.shields.io/badge/Blind_Jury-Cross--Model_3_Families-2A9D8F?style=flat-square)](#sealed-agent-native-architecture)
 [![Any Agent](https://img.shields.io/badge/Agents-Codex_%7C_Claude_Code_%7C_Antigravity_%7C_Cursor-6D597A?style=flat-square)](#install--use)
 [![Python Stdlib](https://img.shields.io/badge/Python-3.8%2B_%C2%B7_Stdlib_Only-2F7D57?style=flat-square&logo=python&logoColor=white)](#notes--self-check)
 [![Cross-Disciplinary](https://img.shields.io/badge/Fields-CS_%7C_BioMed_%7C_Social_%7C_Theory-E07A5F?style=flat-square)](#why-blind-ranking)
@@ -29,7 +29,7 @@ Ask a single AI whether your research idea is good, and it will either flatter y
 </p>
 
 - **Verified peers across any discipline**: works for conferences and journals across CS/engineering, quantitative empirical studies, qualitative research, and theory. An optional stdlib verifier (`scripts/verify_refs.py`) checks URL reachability, bibliographic type, venue/year consistency, and retraction flags across OpenReview, Crossref, OpenAlex, and publisher meta tags — blocking 404s, preprints, datasets, workshops, and retracted articles, and flagging anti-bot pages for manual review.
-- **Anti-leakage, source parity & anti-bias**: equalizes all 5 raw inputs (recovering peer PDF figures/appendices so dropped charts never become false "unreported" penalties, removing candidate halo labels, and putting sharpest baseline losses/ties first in `limits`), strips titles/brands/venues/hedging, checks symmetry via an isolated Blind Red-Team Gate, and enforces tight length balance (`max <= 1.15x min`) in an anti-misread card budget (~280–350 Chinese chars / ~180–230 English words for idea; ~500–620 Chinese chars / ~300–380 English words for evidence).
+- **Anti-leakage, raw-paper parity & comparability gate**: Stage-1 Reader Agents read raw peer papers directly inside locked single-file rooms after mechanical header/URL/venue/outcome stripping (preventing Coordinator summary bias). Stage 2 runs an isolated Equalizer & Comparability Circuit Breaker that halts at 0 judge calls on constraint mismatch (strawman peers), undecided hedging (`TBD` / `either X or Y`), or foil phrasing, enforces `max <= 1.15x min` length balance, preserves numeric literals verbatim in evidence fields, and de-identifies retry errors.
 
 ## When to use it
 
@@ -41,30 +41,33 @@ Ask a single AI whether your research idea is good, and it will either flatter y
 - **After results (`results` mode)**: all 3 judges lock their idea-only ranks before Phase-2 evidence cards unlock (supporting both stateful sessions and stateless cross-model handoff with Phase-1 identity notes stripped) — cleanly separating idea strength from empirical or analytical gaps.
 - **Comparing 2+ own ideas**: test competing routes against the exact same 4 verified peers and matched conditions (`jury.py shared-check`), or run independent arenas across different subfields with explicit non-comparability notes.
 
-## Cross-model judging & workflow
+## Sealed Agent-Native Architecture
 
-A run splits work by isolation and cost, defaulting to **Strict (`1+11`)** with an optional **Light (`1+5`)** tier when host concurrency is limited or screening 3+ ideas:
+Instead of handing intermediate drafts back and forth through the Coordinator, you pass one minimal `spec.json` directly to **`scripts/arena.py run`**, which auto-detects locally installed Agent CLIs (`claude`, `codex`, `gemini`, `agy`) — or lets you bring your own models via CLI flags or custom command hooks — and runs all 3 stages with checkpointed `--resume`:
 
-| Role | Strict / Light | Suggested Tier | Responsibility & Isolation |
-|---|---:|---|---|
-| **Coordinator** | 1 / 1 | Frontier | Commits undecided candidate framing, verifies 4 official publication URLs, holds `private.json`, writes final report |
-| **Scout** | 1 / 1 | Lightweight | Searches comparable peers using public problem descriptors only; never evaluates winners |
-| **Card Makers** | 5 / 0 | Lightweight (parallel) | Reads 1 stripped source each; zero tools, zero history, never on a shared board (Coordinator drafts in Light tier) |
-| **Blind Editor** | 1 / 1 | Frontier (**mandatory**) | Receives shuffled drafts without sources; unifies tone, mechanism abstraction, 7-slot evidence layout, and length (`<= 1.15x`); never ranks |
-| **Blind Red-Team Gate** | 1 / 0 | Frontier (Strict tier) | Audits edited `D1..D5` for symmetric weakness exposure, zero halo bias, and figure-vs-unreported fairness; never ranks |
-| **Blind Judges** | 3 / 3 | **3 distinct model families** (preferred) | Fresh isolated context per round, never on a shared board; ranks shuffled `A–E` packets and declares real isolation level |
+| Stage | How Agents Are Selected | Sandbox Boundary | Responsibility |
+|---|---|---|---|
+| **1. Raw-Paper Readers** | 5× auto-detected CLI or `--reader` *(max 3 concurrent)* | `agy`: 1 locked room per source (`read_file(<room>/*)` only + `stream-json` audit); other CLIs: stripped text inlined in zero-tool prompt | Read each raw paper (`.md`/`.txt`, or `.pdf` with `agy`) directly after mechanical header/URL/venue/outcome stripping — zero Coordinator peer rewriting |
+| **2. Equalizer & Comparability Gate** | 1× auto-detected CLI or `--equalizer` | Empty room, zero tools (`codex`/`agy` stream audit, `claude --tools ""`, `gemini` plan mode, `cmd` custom boundary) | Receives shuffled `C1..C5`; halts at 0 judge calls on strawman/hedging/foil mismatch, otherwise balances length (`<= 1.15x`), preserves evidence numbers, and de-identifies |
+| **3. 3 Blind Judges** | 3 distinct detected families or `--judges` *(e.g. `codex,claude,gemini` or `cmd@fam/mod:...`)* | Empty room, zero tools (honest per-CLI isolation declared in tally) | 3-round derangement shuffle (`A–E`) with exact [fields.md](references/fields.md) 4-choice rubric; locks all 3 Phase-1 (`idea`) votes before unlocking stateless Phase-2 (`results`) packets |
 
-### How cross-model blind judging works (zero config required)
+### Zero hardcoded models — bring your own CLIs
 
-1. **Built-in Multi-CLI Bridge (`scripts/judge_bridge.py`)**: detects locally installed CLIs (`codex`, `claude`, `gemini`, `agy`) and dispatches 3 distinct model families in parallel inside fresh empty temporary directories with sanitized `PWD` and adapter-specific restrictions (`claude --tools ""` tool-disabled, `codex --sandbox read-only` sandboxed, `gemini --approval-mode plan` / `agy --sandbox` prompt+workdir isolated). Also accepts custom command hooks (`cmd@<family>/<model>:<command>`) for Ollama, OpenRouter wrappers, or personal remote runners, declaring each judge's true `isolation` boundary in the tally.
-2. **Graceful fallback & honest disclosure**: if your machine only has one Agent host, it runs 3 isolated shuffled rounds on the active model — or exports ready-to-paste prompts via `jury.py prompt` (and manual shuffled drafts for the Blind Editor if your host lacks subagents). Every report headline explicitly states `Full cross-model` vs `Partial cross-model` vs `Single-model × 3`, actual isolation levels, Kendall's W agreement, and per-round / cross-round recognition-risk alerts.
+1. **Auto-detect & custom overrides (`scripts/arena.py`)**: no model IDs are hardcoded. Run `python3 scripts/arena.py detect` to see installed CLIs (`claude`, `codex`, `gemini`, `agy`) and the recommended lineup, or override any role with `--reader`, `--equalizer`, `--judges` (or optional `"agents"` inside `spec.json`):
+   ```bash
+   python3 scripts/arena.py detect
+   python3 scripts/arena.py run spec.json -o work/paper-idea-arena/demo \
+     --reader claude --equalizer codex --judges "codex,claude,cmd@xai/grok:my-grok-wrapper"
+   ```
+   Direct `.pdf` reading uses `agy`'s locked single-file room; other CLIs read mechanically stripped `.md`/`.txt` inlined in a zero-tool prompt (use `pdftotext` when needed). All runs execute inside fresh empty temporary directories (sanitized `PWD`/`OLDPWD`), with `--verify-refs`, `--locked-story`, `--resume`, and early `candidate_audit` (`VERDICT: PASS`) checks in `results` mode.
+2. **Offline / manual fallback (`scripts/jury.py`)**: if no supported Agent CLI is installed on your machine, `jury.py` provides 100% offline `prepare`, `prompt`, `vote`, `report`, and `shared-check` commands so you can export ready-to-paste blind packets and tally locked ballots manually. Every report headline discloses panel diversity (`full-cross-model` / `partial-cross-model` / `single-model` / `undisclosed`), actual per-CLI isolation levels, Kendall's W agreement, and recognition-risk alerts.
 
 ## What you get
 
 Each report puts relative rank, panel diversity, head-to-head record, evidence shift, and next verification step in one place (computed directly from the 6 simulated ballots in the diagram above):
 
 ```text
-Overall (+Evidence): #2 / 5 · Rounds [3, 2, 2] · Mean 2.33 · Panel: Cross-Model (OpenAI / Anthropic / Google) · Strict
+Overall (+Evidence): #2 / 5 · Rounds [3, 2, 2] · Mean 2.33 · Panel: Cross-Model (OpenAI / Anthropic / Google) · Sealed
 Idea Only          : Tied #2 / 5 · Rounds [1, 2, 4] · Mean 2.33 · Spread 3 -> 1 · Kendall's W: 0.644
 
 Head-to-Head : vs Peer#5 (1W-2L) · vs Peer#1 (2W-1L) · vs Peer#4 (2W-1L) · vs Peer#2 (3W-0L)
@@ -110,9 +113,9 @@ using the same 4 verified published papers. I attached pilot findings — run tw
 
 ## Notes & self-check
 
-- **Pure Python 3.8+ stdlib**: `scripts/jury.py` is 100% offline (shuffling, leak/hedge validation, prompt rendering, ticket locking, tallying, Kendall's W, multi-deck shared-reference checks). Optional helpers `scripts/judge_bridge.py` (multi-CLI & custom command bridge) and `scripts/verify_refs.py` (OpenReview / Crossref / OpenAlex / HTML citation verification) also use zero external packages.
+- **Pure Python 3.8+ stdlib**: `scripts/arena.py` runs the sealed 3-stage pipeline via local Agent CLIs with stream auditing and `--resume`; `scripts/jury.py` is 100% offline (atomic write-once JSON locking, shuffling, canonical `fields.md` rubric validation, leak/hedge/audit-log checks, prompt rendering, tallying, Kendall's W, multi-deck shared-reference checks); `scripts/verify_refs.py` verifies OpenReview / Crossref / OpenAlex / HTML citation metadata with zero external packages.
 - **Privacy & boundaries**: literature search uses public topic keywords only; judges receive de-identified single-round packets in empty temp folders. Add `work/paper-idea-arena/` to your project `.gitignore` and never commit run directories, `private.json`, raw drafts, or unpublished data. Rankings are relative to the 4 chosen peers and never substitute for prior-art checks, experimental replication, or peer review.
-- **Docs & offline tests**: see [SKILL.md](SKILL.md), [dispatch.md](references/dispatch.md), [fields.md](references/fields.md), and [run.md](references/run.md). Run the full offline test suite (no network or model API calls):
+- **Docs & offline tests**: see [SKILL.md](SKILL.md) (including the `spec.json` contract) and [fields.md](references/fields.md). Run the full offline test suite (no network or model API calls):
 
 ```bash
 python3 -B -m unittest discover -s scripts

@@ -5,7 +5,7 @@
 <br>
 
 [![Quick Start](https://img.shields.io/badge/Quick_Start-2_Steps-3D5A80?style=flat-square)](#怎么装怎么用)
-[![Cross-Model Jury](https://img.shields.io/badge/Blind_Jury-跨模型三盲审-2A9D8F?style=flat-square)](#跨模型盲审与多-agent-分工)
+[![Cross-Model Jury](https://img.shields.io/badge/Blind_Jury-跨模型三盲审-2A9D8F?style=flat-square)](#封闭式多-agent-架构)
 [![Any Agent](https://img.shields.io/badge/Agents-Codex_%7C_Claude_Code_%7C_Antigravity_%7C_Cursor-6D597A?style=flat-square)](#怎么装怎么用)
 [![Python Stdlib](https://img.shields.io/badge/Python-3.8%2B_%C2%B7_Stdlib_Only-2F7D57?style=flat-square&logo=python&logoColor=white)](#说明与自检)
 [![Cross-Disciplinary](https://img.shields.io/badge/Fields-计算机_%7C_生医_%7C_社科_%7C_理论通用-E07A5F?style=flat-square)](#为什么要这么评)
@@ -29,7 +29,7 @@
 </p>
 
 - **跨学科通用 + 官方真伪核验**：不局限于计算机/AI，同时适配定量实证、质性研究和理论证明的会议与期刊。配套零依赖脚本 `scripts/verify_refs.py` 分别核查链接可达性、出版类型、刊会/年份一致性与撤稿记录（覆盖 OpenReview、Crossref、OpenAlex 与出版商元数据），拦掉 404、纯预印本、数据集、Workshop 冒充主会和撤稿论文，遇反爬页则标 `MANUAL_CHECK` 交人工核对。
-- **防泄题 + 原料同构去偏**：5 份脱敏原料统一中性头与结构密度，强制回查对手 PDF 图表与附录（杜绝纯文本抽字丢图导致“原文未附”误杀对手），在 `limits` 首槽强制显式披露相对最强传统/简单基线的落败或持平项，搭配严格档独立盲红队对称核查与 `max <= 1.15x min` 紧凑齐平上限；采用经对照消融验证的防误读篇幅（立意 ~280–350 字、证据 ~500–620 字），避免过短电报体引起评委数字误读。
+- **防泄题 + 原文直读 + 可比性熔断**：阶段 1 由独立读纸 Agent 在锁定的单文件空房间里直读原始论文（机械剥离页眉/URL/刊会/结果，杜绝总管代写对手摘要造成的偏心）；阶段 2 由隔离平衡编辑兼可比性门禁在零工具环境中查验硬约束冲突（草人对手）、未定稿摇摆词（`TBD` / `either X or Y`）与踩踏话术，一旦不兼容直接 0 评委调用熔断；通过后压齐篇幅（`max <= 1.15x min`），证据字段严格锁定数字与正负号，重试报错自动脱敏。
 
 ## 什么时候用
 
@@ -41,30 +41,33 @@
 - **出结果后（`results` 模式）**：必须等全部 3 位评委锁定纯想法排名后，再统一解锁数据/证据卡重排（同时支持原会话续聊与去除第一阶段识别记录的跨模型无状态接力），一眼分清是想法够硬还是数据拖了后腿。
 - **多方案对比（2 个及以上）**：手里有多个候选路线时，可以放进同一组 4 篇真论文和相同评审条件下分别盲排（`jury.py shared-check` 自动核验），跨子方向也可分场独立对标并明示不可直接跨组比名次。
 
-## 跨模型盲审与多 Agent 分工
+## 封闭式多 Agent 架构
 
-默认走**严谨档（`1+11`）**，当宿主并发受限、一次筛 3 个以上想法或追求快速评估时，可切到**轻量档（`1+5`）**——无论哪一档，**盲编辑**和**三位盲审评委**都强制严格隔离、绝不放入共享留言板：
+不再经总管手工搬运中间草稿与选票，只需把一份精简 `spec.json` 交给 **`scripts/arena.py run`**，脚本会自动检测本机已装的 Agent CLI（`claude`、`codex`、`gemini`、`agy`）——也支持你自己指定模型或自定义命令——在隔离沙箱内跑完 3 个阶段并支持 `--resume` 断点续跑：
 
-| 分工 | 严谨 / 轻量 | 建议模型档位 | 干什么与隔离要求 |
-|---|---:|---|---|
-| **总管** | 1 / 1 | 主力模型 | 收束未定型方案、核验 4 篇官方发表页、保管映射关系并写报告 |
-| **找论文** | 1 / 1 | 低成本快模型 | 只用公开问题特征搜同类真论文，不评优劣、不接触未公开方案 |
-| **写卡片** | 5 / 0 | 低成本快模型（并行） | 每人只看 1 篇脱敏材料，无工具、无记忆、不入共享板（轻量档由总管抽初稿） |
-| **匿名编辑** | 1 / 1 | 主力模型（**强制隔离**） | 只看打乱后的草稿，拉齐语气、7 槽证据结构与篇幅（`<= 1.15x`）、去指纹，不评优劣 |
-| **盲红队门禁** | 1 / 0 | 主力模型（严谨档） | 仅看匿名编辑后的 `D1..D5`，核查短板对称暴露、去光环与图呈/未报告区分，不排优劣 |
-| **盲审评委** | 3 / 3 | **优先 3 个不同模型家族** | 独立空目录、零记忆、绝不入共享板，每轮拿不同顺序的 `A–E` 盲包投票并如实披露隔离级别 |
+| 阶段 | 模型怎么选 | 沙箱边界 | 职责 |
+|---|---|---|---|
+| **1. 原文读纸** | 5× 自动检测 CLI 或 `--reader` *（最多 3 并发）* | `agy`：每份材料 1 个锁定单文件房间（仅允许 `read_file(<room>/*)` + `stream-json` 路径审计）；其余 CLI：机械剥离后的正文直接内联进零工具提示词 | 直读原始论文（`.md`/`.txt`；直读 `.pdf` 需 `agy`），杜绝总管代写对手摘要 |
+| **2. 平衡编辑与可比性门禁** | 1× 自动检测 CLI 或 `--equalizer` | 空目录、零工具（`codex`/`agy` 事件流审计、`claude --tools ""`、`gemini` plan 模式、`cmd` 自定义边界） | 接收随机乱序的 `C1..C5`；发现草人对手/摇摆词/踩踏措辞立即熔断（0 评委消耗）；通过后齐平篇幅（`<= 1.15x`）、锁数字并去指纹 |
+| **3. 3 位盲审评委** | 自动优选不同家族或 `--judges` *（如 `codex,claude,gemini` 或 `cmd@家族/模型:...`）* | 空目录、零工具（计票中如实标注各 CLI 真实隔离级别） | 3 轮错位洗牌（`A–E`），严格复用 [fields.md](references/fields.md) 四选一口径；`results` 模式先锁全部 3 张纯想法票再解锁无状态证据包 |
 
-### 怎么做到“三个不同模型”盲审（且零配置门槛）
+### 不写死模型：自动检测 + 自选入口
 
-1. **内置零依赖多 CLI 桥接（`scripts/judge_bridge.py`）**：自动检测本机已装的 `codex`、`claude`、`gemini`、`agy` 等 CLI，在独立空目录（清理 `PWD`/`OLDPWD`）中按各 CLI 真实支持的能力并发盲审（`claude --tools ""` 硬禁工具、`codex --sandbox read-only` 只读沙箱、`gemini --approval-mode plan` / `agy --sandbox` 提示词+空目录隔离），也支持自定义命令钩子（`cmd@<家族>/<模型>:<命令>`）接入 Ollama、中转脚本或个人远程调度器，并在计票中如实标出每位评委的 `isolation` 边界。
-2. **单软件平滑降级 + 透明标注**：如果电脑上只有 1 个 Agent 软件，会自动退回当前主力模型隔离跑 3 轮换序，或用 `jury.py prompt` 导出 3 份独立盲包提示词供你手动贴给不同 AI 回填计票（无子代理宿主也可先将打乱草稿导出到独立窗口完成盲编辑）。报告首行明确标出「跨模型三家族」还是「单模型三轮」、真实隔离级别、Kendall's W 一致率以及单轮/跨轮识别排除风险提示。
+1. **零写死模型（`scripts/arena.py`）**：脚本不绑定任何固定模型 ID。先运行 `python3 scripts/arena.py detect` 查看本机已装 CLI（`claude`、`codex`、`gemini`、`agy`）和推荐组合；也可以通过命令行参数或 `spec.json` 里的 `"agents"` 字段指定你自己的模型与工具（含 Ollama / 中转脚本等自定义命令 `cmd@<家族>/<模型>:<命令>`）：
+   ```bash
+   python3 scripts/arena.py detect
+   python3 scripts/arena.py run spec.json -o work/paper-idea-arena/demo \
+     --reader claude --equalizer codex --judges "codex,claude,cmd@xai/grok:my-grok-wrapper"
+   ```
+   直读 `.pdf` 需要 `agy` 单文件房间；其余 CLI 读取已机械剥离并内联的 `.md`/`.txt`（可用 `pdftotext` 预处理）。全部阶段均在独立空临时目录（清理 `PWD`/`OLDPWD`）执行，内置 `--verify-refs`、`--locked-story`、`--resume` 及 `results` 模式 `candidate_audit` 日志 `VERDICT: PASS` 前置核验。
+2. **离线/手动兜底（`scripts/jury.py`）**：如果电脑上没装上述 CLI，可用 100% 离线的 `jury.py`（`prepare`、`prompt`、`vote`、`report`、`shared-check`）导出独立盲包提示词并手动回填计票。报告首行如实标注评委多样性（`full-cross-model` / `partial-cross-model` / `single-model` / `undisclosed`）、各评委真实隔离级别、Kendall's W 一致率及识别风险提示。
 
 ## 跑完会拿到什么
 
 报告把排名、评委模型构成、逐篇胜负、证据变化和下一步验证动作放在一起（由上方流程图中的 6 张模拟选票直接计算生成）：
 
 ```text
-综合排名（加数据）：本组第 2 / 5 · 三轮 [3, 2, 2] · 平均 2.33 · 评委：跨模型三家族 (OpenAI / Anthropic / Google) · 严谨档
+综合排名（加数据）：本组第 2 / 5 · 三轮 [3, 2, 2] · 平均 2.33 · 评委：跨模型三家族 (OpenAI / Anthropic / Google) · 封闭档
 只看想法          ：并列第 2 / 5 · 三轮 [1, 2, 4] · 平均 2.33 · 分歧 3 -> 1 · 一致率 Kendall's W: 0.644
 
 逐篇胜负：对 论文#5 (1胜2负) · 对 论文#1 (2胜1负) · 对 论文#4 (2胜1负) · 对 论文#2 (3胜0负)
@@ -110,9 +113,9 @@ git clone https://github.com/muxuuu/paper-idea-arena.git ~/.gemini/config/skills
 
 ## 说明与自检
 
-- **零第三方依赖（Python 3.8+ 标准库）**：`scripts/jury.py` 100% 离线（洗牌、防泄/防草稿词校验、盲包提示词渲染、锁票、计票、Kendall's W、多方案同参照校验）；可选脚本 `scripts/judge_bridge.py`（多 CLI/自定义命令桥接）与 `scripts/verify_refs.py`（OpenReview / Crossref / OpenAlex / 网页元数据真伪核验）同样不依赖任何第三方包。
+- **零第三方依赖（Python 3.8+ 标准库）**：`scripts/arena.py` 通过本地 Agent CLI 运行带事件流审计与 `--resume` 的封闭 3 阶段流水线；`scripts/jury.py` 100% 离线（原子一次性写入锁票、洗牌、`fields.md` 严口径校验、防泄/防草稿词/审计日志校验、盲包提示词渲染、计票、Kendall's W、多方案同参照校验）；`scripts/verify_refs.py` 负责 OpenReview / Crossref / OpenAlex / 网页元数据真伪核验，同样零外部依赖。
 - **隐私与边界**：找论文只用公开主题词，评委在独立空目录里只看脱敏单轮盲包。请把 `work/paper-idea-arena/` 加入你的项目 `.gitignore`，勿公开或提交运行目录、`private.json` 或未公开稿件。排名只反映当前 5 张卡里的相对位置，不能用来估算中稿率，也不替代查重、实验复核或正式同行评审。
-- **文档与离线自检**：完整规则见 [SKILL.md](SKILL.md) 、 [派发模板](references/dispatch.md) 、 [学科口径](references/fields.md) 、 [数据契约与命令](references/run.md) 。本地离线跑全量单元测试（不联网、不调模型 API）：
+- **文档与离线自检**：完整规则与 `spec.json` 契约见 [SKILL.md](SKILL.md) ，学科口径见 [references/fields.md](references/fields.md) 。本地离线跑全量单元测试（不联网、不调模型 API）：
 
 ```bash
 python3 -B -m unittest discover -s scripts
